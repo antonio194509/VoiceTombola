@@ -16,8 +16,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdView
 import org.json.JSONArray
 import java.io.File
 
@@ -56,10 +54,6 @@ class ModSmorfiaActivity : AppCompatActivity() {
         btnMicrofono = findViewById(R.id.btnMicrofono)
         btnAscolta = findViewById(R.id.btnAscolta)
         btnSave = findViewById(R.id.btnSave)
-
-        val adView: AdView = findViewById(R.id.adView)
-        val adRequest = AdRequest.Builder().build()
-        adView.loadAd(adRequest)
 
         etNumero.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}

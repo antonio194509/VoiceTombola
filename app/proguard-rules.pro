@@ -6,11 +6,6 @@
 -keep class com.anton.voicetombola.** { *; }
 -keepclassmembers class com.anton.voicetombola.** { *; }
 
-# AdMob / Google Play Services
--keep public class com.google.android.gms.ads.** {
-   public *;
-}
-
 # For WebView with JS
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;

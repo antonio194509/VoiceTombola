@@ -18,8 +18,6 @@ import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdView
 
 class FamilyActivity : AppCompatActivity() {
 
@@ -44,9 +42,6 @@ class FamilyActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_family)
         webView = findViewById(R.id.webView)
-        val adView: AdView = findViewById(R.id.adView)
-        val adRequest = AdRequest.Builder().build()
-        adView.loadAd(adRequest)
 
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true

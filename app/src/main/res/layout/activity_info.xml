@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:background="#B3E5FC"
+android:fillViewport="true"
+android:padding="16dp">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <!-- Titolo grande VOICE TOMBOLA -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="VOICE TOMBOLA"
+        android:textColor="#0D47A1"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <!-- Immagine tombola_splash -->
+    <ImageView
+        android:id="@+id/imgSplashInfo"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/tombola_splash" />
+
+    <!-- DESCRIZIONE IN ITALIANO -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🇮🇹 Informazioni e Come funziona"
+        android:textColor="#0D47A1"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="VoiceTombola è un progetto personale e indipendente per giocare a tombola in compagnia con estrazione vocale dei numeri e tabellone interattivo, completamente gratuito, senza pubblicità né funzioni a pagamento. Questa app non raccoglie dati personali."
+        android:textColor="#0A2E63"
+        android:textSize="14sp" />
+
+    <!-- DESCRIZIONE IN INGLESE -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="🇬🇧 About &amp; How it works"
+        android:textColor="#0D47A1"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="VoiceTombola is a personal, independent project to play bingo/tombola together with voice number calling and an interactive board, completely free of ads and paid features. This app does not collect personal data."
+        android:textColor="#0A2E63"
+        android:textSize="14sp" />
+
+    <!-- PULSANTE 1 (ROSSO): Offrimi un caffè / Buy me a coffee -->
+    <Button
+        android:id="@+id/btnApriGithub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="18dp"
+        android:backgroundTint="#C62828"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:text="☕ Offrimi un caffè / Buy me a coffee"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
+    <!-- PULSANTE 2 (GIALLO): Entra subito nel gioco senza offrire -->
+    <Button
+        android:id="@+id/btnChiudiInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#FBC02D"
+        android:paddingLeft="32dp"
+        android:paddingRight="32dp"
+        android:text="Start Tombola"
+        android:textColor="#0D47A1"
+        android:textStyle="bold" />
+
+</LinearLayout>
+</ScrollView>
+

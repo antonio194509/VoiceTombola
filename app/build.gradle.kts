@@ -12,7 +12,7 @@ android {
         applicationId = "com.anton.voicetombola"
         minSdk = 24
         targetSdk = 36
-        versionCode = 17
+        versionCode = 18
         versionName = "1.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -44,29 +44,23 @@ android {
 }
 
 dependencies {
-
-    // VERSIONI COMPATIBILI (fisse)
+    implementation(libs.androidx.core.ktx)
     implementation("androidx.core:core:1.12.0")
-    implementation("androidx.core:core-ktx:1.12.0")
 
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("com.google.android.material:material:1.11.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
-    // LIFECYCLE COMPATIBILE
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
+    // LIFECYCLE
+    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
     implementation("androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2")
-    implementation(platform("androidx.compose:compose-bom:2023.10.01"))
 
-    // ACTIVITY COMPOSE COMPATIBILE
-    implementation("androidx.activity:activity-compose:1.8.2")
+    // ACTIVITY COMPOSE
+    implementation(libs.androidx.activity.compose)
 
-    // ADMOB
-    implementation(libs.play.services.ads)
-
-    // COMPOSE (usa BOM, è sicuro)
+    // COMPOSE
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)

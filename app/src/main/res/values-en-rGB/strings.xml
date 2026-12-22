@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+       <string name="app_name">VoiceTombola</string>
+
+ <string name="info_titolo">About VoiceTombola</string>
+ <string name="info_descrizione">VoiceTombola is a personal, independent project developed in my spare time for playing bingo/tombola with voice announcements, completely free of ads and paid features.</string>
+
+ <string name="info_guida_titolo">How it works</string>
+ <string name="info_guida_descrizione">Tap Start Tombola to start the draw, hear the numbers called out loud, and easily keep track of the board.</string>
+
+ <string name="info_privacy_titolo">Privacy and security</string>
+ <string name="info_privacy_descrizione">This app does not collect personal data, contains no ads, and does not share any information with third parties.</string>
+
+        <string name="info_dev_titolo">Developer and other projects</string>
+        <string name="info_dev_descrizione">To discover other projects, updates, or information about the developer, visit my official GitHub page.</string>
+        <string name="info_dev_pulsante">Visit GitHub page</string>
+        <string name="url_github">https://github.io</string>
+        <string name="info_chiudi_pulsante">Start playing</string>
+</resources>
+
