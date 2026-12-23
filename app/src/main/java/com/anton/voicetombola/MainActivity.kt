@@ -113,7 +113,7 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(bridge, "Android")
         webView.loadUrl("https://antonio194509.github.io/VoiceTombola/docs/?t=" + System.currentTimeMillis())
 
-        onBackPressedDispatcher.addCallback(this) {
+          onBackPressedDispatcher.addCallback(this) {
             if (webView.canGoBack()) {
                 webView.goBack()
             } else {
