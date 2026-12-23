@@ -12,13 +12,12 @@ android {
         applicationId = "com.anton.voicetombola"
         minSdk = 24
         targetSdk = 36
-        versionCode = 18
-        versionName = "1.5"
+        versionCode = 19
+        versionName = "1.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
-    buildTypes {
+buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -30,12 +29,13 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = "11"
+        jvmTarget = "17"
     }
 
     buildFeatures {
@@ -86,3 +86,4 @@ configurations.all {
         force("androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2")
     }
 }
+

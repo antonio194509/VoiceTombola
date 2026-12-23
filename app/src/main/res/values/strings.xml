@@ -14,7 +14,8 @@
         <string name="info_dev_descrizione">The app is completely free for everyone. To discover other projects, updates, or support the developer, visit the official GitHub page.</string>
         <string name="info_dev_pulsante">Visit GitHub page</string>
         <string name="info_chiudi_pulsante">Start Tombola</string>
+        <string name="url_github">https://antonio194509.github.io/antonio194509/caffe.html</string>
 
-        <string name="url_github">https://github.io</string>
+
     </resources>
 
