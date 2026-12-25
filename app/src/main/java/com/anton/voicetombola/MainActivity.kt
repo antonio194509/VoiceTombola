@@ -112,7 +112,7 @@ class MainActivity : AppCompatActivity() {
 
         bridge = MainBridge(this, webView)
         webView.addJavascriptInterface(bridge, "Android")
-        webView.loadUrl("https://antonio194509.github.io/VoiceTombola/docs/?t=" + System.currentTimeMillis())
+        webView.loadUrl("https://antonio194509.github.io/VoiceTombola/docs/test/?t=" + System.currentTimeMillis())
 
           onBackPressedDispatcher.addCallback(this) {
             if (webView.canGoBack()) {
