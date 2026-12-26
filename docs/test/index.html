@@ -1657,6 +1657,7 @@ const _n=annullaNumero;annullaNumero=n=>{_n(n);if(userRole==='caller')getAndroid
 const _i=initGame;initGame=()=>{_i();clearInterval(wifiPollTimer);window.lastWifiMarkedNum=0;if(userRole==='caller')getAndroidInterface()?.sendGameRequest('127.0.0.1',JSON.stringify({action:'setDrawn',numbers:estrazione}));else if(userRole==='player'&&window.playerAutoMarkWifi)wifiPollTimer=setInterval(()=>{if(window.callerIp)getAndroidInterface()?.sendGameRequest(window.callerIp,JSON.stringify({action:'getDrawn',clientId:window.clientId}));},1500);};
 const _r=window.onGameResponse;window.onGameResponse=j=>{_r(j);try{const d=JSON.parse(j).drawn;if(Array.isArray(d)&&userRole==='player'&&window.playerAutoMarkWifi){const l=d.map(Number);document.querySelectorAll('#cartelle-container .cell').forEach(c=>{if(l.includes(+c.innerText))c.classList.add('marked');});if(l.length&&l[l.length-1]!==window.lastWifiMarkedNum){window.lastWifiMarkedNum=l[l.length-1];aggiornaUI(window.lastWifiMarkedNum);}}}catch(e){}};
 
+   
 </script>
 </body>
 </html>
