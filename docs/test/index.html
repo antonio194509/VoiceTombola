@@ -892,13 +892,16 @@
     window.clientId = getClientId();
     window.playerNum = window.playerNum || 1;
     window.totalPlayers = window.totalPlayers || 1;
-   
+    let webEventSource = null;
+    let onlineOccupiedMap = {};
+
        
     function initWebRealtimeSync() {
         const callerIdInput = document.getElementById('caller-id-input') || document.getElementById('caller-id-input-caller');
         const callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '1234';
         const topic = 'voicetombola_' + (callerId || '1234');
 
+             
         if (webEventSource) {
             try { webEventSource.close(); } catch(e){}
             webEventSource = null;
