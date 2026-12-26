@@ -1588,25 +1588,50 @@ function toggleCardSelection(id) {
         });
     });
 
-window.playerAutoMarkWifi=false;window.lastWifiMarkedNum=0;window.wifiPollTimer=null;
+window.playerAutoMarkWifi=false;window.lastWifiMarkedNum=0;window.wifiPollTimer=null;window.wifiWaitTimer=null;
 const wifiSvg=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`;
 window.addWifiBox=function(){
-  const html=`<div style="margin:6px auto;text-align:center"><button type="button" class="bMan" onclick="setWifi(false)" style="padding:7px 14px;background:${!window.playerAutoMarkWifi?'#2E7D32':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${!window.playerAutoMarkWifi?'#fff':'transparent'}">👆 MANUAL</button> <button type="button" class="bWif" onclick="setWifi(true)" style="padding:7px 14px;background:${window.playerAutoMarkWifi?'#0288D1':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${window.playerAutoMarkWifi?'#fff':'transparent'}">${wifiSvg}AUTO Wi-Fi</button></div>`;
+  const html=`<div style="margin:6px auto;text-align:center"><button type="button" class="bMan" onclick="setWifi(false)" style="padding:7px 14px;background:${!window.playerAutoMarkWifi?'#2E7D32':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${!window.playerAutoMarkWifi?'#fff':'transparent'}">👆 MANUAL</button> <button type="button" class="bWif" onclick="setWifi(true)" style="padding:7px 14px;background:${window.playerAutoMarkWifi?'#0288D1':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${window.playerAutoMarkWifi?'#fff':'transparent'}">${wifiSvg}AUTO Wi-Fi</button><div id="wifi-wait-msg" style="font-size:0.8rem;color:#FFEB3B;margin-top:5px;font-weight:bold;"></div></div>`;
   const g=document.getElementById('card-grid-container');if(g&&!document.getElementById('wifi-box-1'))g.insertAdjacentHTML('beforebegin',`<div id="wifi-box-1">${html}</div>`);
   if(!document.getElementById('fix-6cards')){
     document.head.insertAdjacentHTML('beforeend','<style id="fix-6cards">.player-card .cell{height:22px!important;line-height:22px!important;font-size:0.85rem!important;}#cartelle-container{padding-bottom:35px!important;}#caller-id-input,#caller-id-input-caller,label[for="caller-id-input"],label[for="caller-id-input-caller"]{display:none!important;}</style>');
-    ['caller-id-input','caller-id-input-caller'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';if(el.previousElementSibling)el.previousElementSibling.style.display='none';}});
+    ['caller-id-input','caller-id-input-caller'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='WIFI';if(el.previousElementSibling)el.previousElementSibling.style.display='none';}});
   }
 };
-document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src');if(s&&(s.startsWith('smorfia/')||s.startsWith('./smorfia/')||s==='tombola_splash.png'))i.src='../'+s.replace('./','');});window.addWifiBox();});
+window.stopWifiWait=function(){clearInterval(window.wifiWaitTimer);window.wifiWaitTimer=null;const m=document.getElementById('wifi-wait-msg');if(m)m.innerText='';const b=document.querySelector('#screen-player-setup .btn-player');if(b){b.innerText='START';b.disabled=false;}};
+window.startWifiWait=function(autoEnter){
+  clearInterval(window.wifiWaitTimer);
+  const m=document.getElementById('wifi-wait-msg');
+  if(window.callerIp){if(m)m.innerText='✅ Caller connected on Wi-Fi!';if(autoEnter){window.stopWifiWait();window.userRole='player';userRole='player';showScreen('screen-game');initGame();}return;}
+  if(m)m.innerText="⏳ Waiting for Caller's START GAME on Wi-Fi...";
+  if(autoEnter){const b=document.querySelector('#screen-player-setup .btn-player');if(b){b.innerText='⏳ WAITING CALLER...';b.disabled=true;}}
+  window.pendingRole=autoEnter?'player_wait':'wifi_probe';
+  getAndroidInterface()?.checkLocalCaller('WIFI');
+  window.wifiWaitTimer=setInterval(()=>{
+    if(window.callerIp){clearInterval(window.wifiWaitTimer);return;}
+    window.pendingRole=autoEnter?'player_wait':'wifi_probe';
+    getAndroidInterface()?.checkLocalCaller('WIFI');
+  },2600);
+};
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src');if(s&&(s.startsWith('smorfia/')||s.startsWith('./smorfia/')||s==='tombola_splash.png'))i.src='../'+s.replace('./','');});
+  window.addWifiBox();
+  const btnC=document.querySelector('#screen-caller-menu .btn-caller');
+  if(btnC)btnC.onclick=function(e){e.preventDefault();getAndroidInterface()?.claimLocalCaller('WIFI');window.userRole='caller';userRole='caller';showScreen('screen-game');initGame();};
+  const btnP=document.querySelector('#screen-player-setup .btn-player');
+  if(btnP)btnP.onclick=function(e){
+    e.preventDefault();
+    if(chosenCardIds.length===0){showAlert("Please choose your cards!");return;}
+    if(!window.playerAutoMarkWifi){window.stopWifiWait();window.userRole='player';userRole='player';showScreen('screen-game');initGame();return;}
+    window.startWifiWait(true);
+  };
+});
 window._rcg=renderCardGrid;renderCardGrid=()=>{window._rcg();window.addWifiBox();};
 window.startWifiPolling=function(){
   clearInterval(window.wifiPollTimer);
   if(userRole!=='player'||!window.playerAutoMarkWifi)return;
-  const ht=document.getElementById('header-title');
-  if(!window.callerIp){if(ht)ht.innerText='WI-FI: SEARCHING...';getAndroidInterface()?.checkLocalCaller('');}
   window.wifiPollTimer=setInterval(()=>{
-    if(!window.callerIp){if(ht)ht.innerText='WI-FI: SEARCHING...';getAndroidInterface()?.checkLocalCaller('');return;}
+    if(!window.callerIp){getAndroidInterface()?.checkLocalCaller('WIFI');return;}
     getAndroidInterface()?.sendGameRequest(window.callerIp,JSON.stringify({action:'getDrawn',clientId:window.clientId}));
   },1200);
 };
@@ -1614,22 +1639,26 @@ window.setWifi=function(a){
   window.playerAutoMarkWifi=a;
   document.querySelectorAll('.bWif').forEach(b=>{b.style.background=a?'#0288D1':'#455A64';b.style.borderColor=a?'#fff':'transparent';});
   document.querySelectorAll('.bMan').forEach(b=>{b.style.background=!a?'#2E7D32':'#455A64';b.style.borderColor=!a?'#fff':'transparent';});
-  if(a)window.startWifiPolling();else clearInterval(window.wifiPollTimer);
+  if(a)window.startWifiWait(false);else{window.stopWifiWait();clearInterval(window.wifiPollTimer);}
 };
 window._olc=window.onLocalCallerChecked;
 window.onLocalCallerChecked=function(isActive,hostIp){
-  if(isActive&&hostIp){window.callerIp=hostIp;const ht=document.getElementById('header-title');if(ht&&userRole==='player')ht.innerText='WI-FI: '+hostIp;}
-  if(window.pendingRole==='player'&&!window.playerAutoMarkWifi){
-    clearTimeout(window.checkTimeout);
-    if(chosenCardIds.length===0){showAlert("Please choose your cards!");return;}
-    window.userRole='player';userRole='player';showScreen('screen-game');initGame();
-    window.pendingRole=null;window.pendingId=null;return;
+  if(isActive&&hostIp){
+    window.callerIp=hostIp;
+    const m=document.getElementById('wifi-wait-msg');if(m)m.innerText='✅ Caller connected on Wi-Fi!';
+    if(window.pendingRole==='player_wait'){
+      window.stopWifiWait();
+      window.userRole='player';userRole='player';showScreen('screen-game');initGame();
+      window.pendingRole=null;return;
+    }
+    window.pendingRole=null;return;
   }
+  if(window.pendingRole==='player_wait'||window.pendingRole==='wifi_probe')return;
   window._olc(isActive,hostIp);
 };
 window._a=aggiornaUI;aggiornaUI=n=>{window._a(n);const k=String(n).padStart(2,'0');['smorfia-mini','large-smorfia-img'].forEach(id=>{const e=document.getElementById(id);if(e)e.src='../smorfia/'+k+'.png';});if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
 window._n=annullaNumero;annullaNumero=n=>{window._n(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
-window._i=initGame;initGame=()=>{window._i();window.addWifiBox();clearInterval(window.wifiPollTimer);window.lastWifiMarkedNum=0;if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));else if(userRole==='player'&&window.playerAutoMarkWifi)window.startWifiPolling();};
+window._i=initGame;initGame=()=>{window._i();window.addWifiBox();window.stopWifiWait();clearInterval(window.wifiPollTimer);window.lastWifiMarkedNum=0;if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));else if(userRole==='player'&&window.playerAutoMarkWifi)window.startWifiPolling();};
 window._r=window.onGameResponse;window.onGameResponse=j=>{
   window._r(j);
   try{const res=JSON.parse(j);if(Array.isArray(res.drawn)&&userRole==='player'&&window.playerAutoMarkWifi){const l=res.drawn.map(Number);const ht=document.getElementById('header-title');if(ht)ht.innerText='WI-FI OK ('+l.length+')';document.querySelectorAll('#cartelle-container .cell').forEach(c=>{if(l.includes(+c.innerText))c.classList.add('marked');});if(l.length&&l[l.length-1]!==window.lastWifiMarkedNum){window.lastWifiMarkedNum=l[l.length-1];aggiornaUI(window.lastWifiMarkedNum);}}}catch(e){}
