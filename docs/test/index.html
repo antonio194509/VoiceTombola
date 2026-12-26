@@ -553,7 +553,7 @@
 
     <!-- IMAGE PREVIEW & EDIT/RESTORE BUTTONS -->
     <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 8px;">
-        <img id="ivSmorfia" src="smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
+        <img id="ivSmorfia" src="../smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
         <div style="display: flex; gap: 6px; justify-content: center;">
             <input type="file" id="inputImageFile" accept="image/png, image/jpeg" style="display: none;" onchange="onModImageSelected(event)">
             <button class="btn-game" style="background: #ff9800; font-size: 0.8rem; padding: 5px 8px;" onclick="document.getElementById('inputImageFile').click()">🖼️ EDIT IMAGE SMORFIA</button>
@@ -699,7 +699,7 @@
         if (img) {
             const newlySelectedImg = modSelectedImageMap[key];
             const savedCustomImg = localStorage.getItem('custom_img_' + key);
-            img.src = newlySelectedImg || savedCustomImg || ("smorfia/" + key + ".png");
+            img.src = newlySelectedImg || savedCustomImg || ("../smorfia/" + key + ".png");
         }
 
         initSmorfiaBackup();
@@ -738,7 +738,7 @@
         localStorage.removeItem('custom_img_' + key);
 
         const img = document.getElementById('ivSmorfia');
-        if (img) img.src = "smorfia/" + key + ".png";
+        if (img) img.src = "../smorfia/" + key + ".png";
 
         showAlert("Original image PNG restored for n. " + key + "!");
     }
@@ -1489,7 +1489,7 @@ function toggleCardSelection(id) {
 
         const mini = document.getElementById('smorfia-mini');
         if (mini) {
-            mini.src = "./smorfia/" + String(n).padStart(2, '0') + ".png";
+            mini.src = "../smorfia/" + String(n).padStart(2, '0') + ".png";
             mini.style.display = 'block';
         }
 
@@ -1520,7 +1520,7 @@ function toggleCardSelection(id) {
         var i = document.getElementById('large-smorfia-img');
         var m = document.getElementById('large-smorfia-num');
         if (o && i && m) {
-            i.src = "./smorfia/" + String(n).padStart(2, '0') + ".png";
+            i.src = "./../smorfia/" + String(n).padStart(2, '0') + ".png";
             m.innerText = n;
             o.style.display = 'flex';
             setTimeout(() => o.style.display = 'none', 3000);
