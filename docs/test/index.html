@@ -893,68 +893,7 @@
     window.playerNum = window.playerNum || 1;
     window.totalPlayers = window.totalPlayers || 1;
    
-        // --- SCELTA MODALITÀ PLAYER (MANUALE vs AUTO WI-FI) ---
-    window.playerAutoMarkWifi = false; // Default: MANUAL (segna il giocatore col dito)
-    let wifiPollTimer = null;
-
-    function injectWifiChoiceUI() {
-        const setupScreen = document.getElementById('screen-player-setup');
-        if (!setupScreen || document.getElementById('wifi-mode-selector')) return;
-
-        const box = document.createElement('div');
-        box.id = 'wifi-mode-selector';
-        box.style.cssText = 'margin: 10px auto; padding: 10px; background: rgba(0,0,0,0.35); border-radius: 10px; max-width: 340px; text-align: center; color: #fff;';
-        box.innerHTML = `
-            <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; color: #FFEB3B;">
-                📶 SEGNATURA NUMERI / NUMBER MARKING:
-            </div>
-            <div style="display: flex; gap: 8px; justify-content: center;">
-                <button type="button" id="btn-mode-manual" onclick="setPlayerAutoMark(false)"
-                    style="flex:1; padding: 10px; border-radius: 8px; border: 2px solid #fff; background: #2E7D32; color: #fff; font-weight: bold; cursor: pointer;">
-                    👆 MANUAL<br><span style="font-size:0.75rem; font-weight:normal;">(Segno io / Manual)</span>
-                </button>
-                <button type="button" id="btn-mode-wifi" onclick="setPlayerAutoMark(true)"
-                    style="flex:1; padding: 10px; border-radius: 8px; border: 2px solid transparent; background: #455A64; color: #cfd8dc; font-weight: bold; cursor: pointer;">
-                    📶 AUTO Wi-Fi<br><span style="font-size:0.75rem; font-weight:normal;">(Dal Caller / Auto)</span>
-                </button>
-            </div>
-        `;
-
-        const gridContainer = document.getElementById('card-grid-container');
-        if (gridContainer && gridContainer.parentNode) {
-            gridContainer.parentNode.insertBefore(box, gridContainer);
-        } else {
-            setupScreen.appendChild(box);
-        }
-    }
-
-    function setPlayerAutoMark(isAuto) {
-        window.playerAutoMarkWifi = isAuto;
-        const btnManual = document.getElementById('btn-mode-manual');
-        const btnWifi = document.getElementById('btn-mode-wifi');
-        if (btnManual && btnWifi) {
-            if (isAuto) {
-                btnWifi.style.background = '#0288D1';
-                btnWifi.style.color = '#fff';
-                btnWifi.style.borderColor = '#fff';
-                btnManual.style.background = '#455A64';
-                btnManual.style.color = '#cfd8dc';
-                btnManual.style.borderColor = 'transparent';
-            } else {
-                btnManual.style.background = '#2E7D32';
-                btnManual.style.color = '#fff';
-                btnManual.style.borderColor = '#fff';
-                btnWifi.style.background = '#455A64';
-                btnWifi.style.color = '#cfd8dc';
-                btnWifi.style.borderColor = 'transparent';
-            }
-        }
-    }
-   
-    
-    let webEventSource = null;
-    let onlineOccupiedMap = {};
-
+       
     function initWebRealtimeSync() {
         const callerIdInput = document.getElementById('caller-id-input') || document.getElementById('caller-id-input-caller');
         const callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '1234';
