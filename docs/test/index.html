@@ -1,1 +1,1650 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Voice Tombola</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            text-align: center;
+            overflow: hidden;
+            height: 100dvh;
+            min-height: 100dvh;
+            display: block;
+        }
 
+        .screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            padding: 10px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .active-screen { display: flex !important; }
+
+        .btn-main {
+            width: 80%;
+            max-width: 300px;
+            padding: 15px;
+            margin: 10px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: white;
+        }
+        .btn-caller { background: #d32f2f; }
+        .btn-player { background: #1976d2; }
+        .btn-secondary { background: #444; font-size: 0.9rem; padding: 10px; }
+        .btn-stop { background: #ff1744 !important; font-weight: bold; color: white; border: none; border-radius: 5px; cursor: pointer; padding: 4px 10px; font-size: 0.8rem; }
+
+        .app-header {
+            background: linear-gradient(135deg, #4a76a8, #2a5298);
+            padding: 5px;
+            width: 100%;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .number-display {
+            background: #fff;
+            color: #000;
+            border-radius: 10px;
+            padding: 5px 10px;
+            margin: 5px 0;
+            width: 95%;
+            max-width: 500px;
+            border: 3px solid #4a76a8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        #numero { font-size: 2.8rem; font-weight: 900; color: #d32f2f; line-height: 1; }
+        #smorfia-mini { height: 45px; width: auto; margin: 0 5px; display: none; object-fit: contain; }
+        #frase-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 10px; overflow: hidden; }
+        #frase { font-size: 0.9rem; font-weight: bold; color: #1976d2; text-transform: uppercase; line-height: 1.1; max-height: 2.2em; overflow: hidden; }
+
+        .tabellone-container {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+            padding: 0 5px;
+            display: flex;
+            flex-direction: column;
+        }
+        .tab {
+            width: 100%;
+            height: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background: #111;
+            border: 1px solid #333;
+        }
+        .tab td {
+            border: 1px solid #333;
+            padding: 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .tab td:nth-child(5) { border-right: 3px solid #fff; }
+        .tab tr:nth-child(3) td, .tab tr:nth-child(6) td { border-bottom: 3px solid #fff; }
+
+        .estratto { background: #2e7d32 !important; color: #fff; }
+        .ultimo { background: #fbc02d !important; color: #000 !important; animation: blink 1s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        .toolbar {
+            background: #eee;
+            width: 100%;
+            flex-shrink: 0;
+            padding: 5px;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            color: #000;
+        }
+        .toolbar-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 2px;
+            gap: 5px;
+        }
+        .btn-game {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 5px;
+            background: #4a76a8;
+            color: #fff;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .btn-lang.active { background: #2e7d32 !important; }
+
+        #player-view { display: none; width: 100%; height: 100%; flex-direction: column; }
+        .player-header { display: flex; justify-content: space-between; align-items: center; padding: 2px 5px; background: #333; border-radius: 5px; margin-bottom: 2px; }
+        .player-header h4 { margin: 0; font-size: 0.8rem; color: #ffc107; text-transform: uppercase; }
+
+        #cartelle-container { display: flex; flex-direction: column; flex: 1; gap: 1px; overflow: hidden; }
+        .player-card { display: flex; flex: 1; background: #222; border-bottom: 1px solid #444; width: 100%; align-items: stretch; }
+        .card-side-num { width: 28px; background: #ffc107; color: #000; font-weight: 900; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; writing-mode: vertical-lr; }
+        .card-grid { flex: 1; display: grid; grid-template-columns: repeat(9, 1fr); }
+        .cell { background: #000; border: 0.5px solid #222; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 900; color: #fff; cursor: pointer; }
+        .cell.marked { background: #ffc107 !important; color: #000 !important; font-weight: 900 !important; font-size: 1.25rem; border-radius: 2px; }
+
+        .logo { width: 85%; max-width: 450px; height: auto; margin-top: 20px; opacity: 0.9; }
+
+        #chosen-cards-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+        .card-token {
+            background: #1976d2;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-token span { cursor: pointer; color: #ff5252; font-weight: 900; }
+
+        .setup-input-group { margin-bottom: 20px; }
+        input#card-number-input {
+            padding: 10px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            border: 2px solid #1976d2;
+            width: 80px;
+            text-align: center;
+            background: #fff;
+            color: #000;
+        }
+
+        .id-container {
+            margin-bottom: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .id-label {
+            font-size: 0.8rem;
+            color: #ffc107;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .wifi-notice {
+            background: #1565c0;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin: 6px auto;
+            width: 90%;
+            max-width: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid #42a5f5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        #caller-id-input, #caller-id-input-caller {
+            padding: 10px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            border: 2px solid #ffc107;
+            width: 150px;
+            text-align: center;
+            background: #222;
+            color: #fff;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        #screen-player-setup h2 { margin: 6px 0; font-size: 1.1rem; }
+        #cards-count-info { margin: 4px 0 !important; font-size: 0.9rem !important; }
+
+        .cards-grid-container {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            width: 100%;
+            max-width: 600px;
+            padding: 10px;
+            margin: 0 auto;
+            flex: 1;
+            min-height: 0;
+            max-height: 55vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: calc(15px + env(safe-area-inset-bottom));
+        }
+
+        @media (min-width: 600px) {
+            .cards-grid-container { grid-template-columns: repeat(12, 1fr); }
+        }
+        @media (max-width: 599px) {
+            .cards-grid-container { grid-template-columns: repeat(6, 1fr); }
+        }
+
+            /* 4) Migliora visibilità numero cartella (+5% e grassetto) */
+    .card-flag {
+        font-size: 1.15rem;   /* Più grande e ben visibile */
+        font-weight: 900;     /* In grassetto marcato */
+    }
+       .card-flag:active { transform: scale(0.9); }
+        .card-flag.selected, .card-flag.occupied {
+            background: #1976d2 !important;
+            color: #ffffff !important;
+            border-color: #ffc107 !important;
+            box-shadow: 0 0 10px rgba(25, 118, 210, 0.8);
+            font-weight: 900;
+        }
+
+        .btn-voice-on { background: #ff9800 !important; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        #large-smorfia-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        #large-smorfia-img {
+            width: 350px; height: 350px; object-fit: contain;
+            border: 5px solid #fff; border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+        #large-smorfia-num {
+            font-size: 3rem; font-weight: 900; color: #ffeb3b;
+            text-shadow: 4px 4px 10px #000; margin-top: 10px;
+        }
+
+        h6 {
+            overflow-y: auto;
+            max-height: 300px;
+            padding: 10px;
+            font-weight: normal;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            text-align: justify;
+            width: 90%;
+        }
+
+        #screen-player-setup {
+            position: fixed;
+            inset: 0;
+        }
+
+        .player-setup-footer {
+            position: sticky;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+            background: #000;
+            z-index: 20;
+            border-top: 1px solid #333;
+        }
+        /* Modalità game: caller/player */
+    #screen-game.caller-mode #tabellone { display: table !important; }
+    #screen-game.caller-mode #player-view { display: none !important; }
+    #screen-game.caller-mode #row-extraction { display: flex !important; }
+    #screen-game.caller-mode #row-languages { display: flex !important; }
+
+    #screen-game.player-mode #tabellone { display: none !important; }
+    #screen-game.player-mode #player-view { display: flex !important; }
+    #screen-game.player-mode #row-extraction { display: none !important; }
+    #screen-game.player-mode #row-languages { display: flex !important; } /* lingue visibili al player */
+    </style>
+    <script>
+        window.getAndroidInterface = function() { return window.Android || window.android || null; };
+        window.showAlert = function(msg) { alert(msg); };
+
+        window.startGame = function(role) {
+            const callerIdInput = role === 'player'
+                ? document.getElementById('caller-id-input')
+                : document.getElementById('caller-id-input-caller');
+            let callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '';
+
+            if (!callerId || callerId.length < 3) {
+                showAlert(role === 'player'
+                    ? "Please enter the exact CALLER ID provided by the Presenter!"
+                    : "Please enter a valid CALLER ID (at least 3 characters)!");
+                return;
+            }
+
+            if (role === 'player' && typeof chosenCardIds !== 'undefined' && chosenCardIds.length === 0) {
+                showAlert("Please choose your cards!");
+                return;
+            }
+
+            const androidBridge = (typeof window !== 'undefined' && window.android) ? window.android : null;
+            const btn = role === 'caller'
+                ? document.querySelector('#screen-caller-menu .btn-caller')
+                : document.querySelector('#screen-player-setup .btn-player');
+            const originalText = btn ? (btn.dataset.origText || btn.innerText) : '';
+            if (btn && !btn.dataset.origText) btn.dataset.origText = originalText;
+
+            if (androidBridge && typeof androidBridge.checkLocalCaller === 'function') {
+                if (btn) {
+                    btn.innerText = role === 'caller' ? 'CHECKING...' : 'CONNECTING...';
+                    btn.disabled = true;
+                }
+                window.pendingRole = role;
+                window.pendingId = callerId;
+
+                window.checkTimeout = setTimeout(() => {
+                    if (btn) {
+                        btn.innerText = btn.dataset.origText || originalText;
+                        btn.disabled = false;
+                    }
+
+                    if (role === 'player') {
+                        showAlert("Presenter not found! Make sure you are on the same WiFi network or enter the correct IP address.");
+                    }
+                }, 10000);
+
+                androidBridge.checkLocalCaller(callerId);
+                return true;
+            }
+
+            if (btn) {
+                btn.innerText = btn.dataset.origText || originalText;
+                btn.disabled = false;
+            }
+
+            window.userRole = role;
+            if (typeof userRole !== 'undefined') userRole = role;
+            showScreen('screen-game');
+
+            if (typeof initGame === 'function') {
+                initGame();
+            }
+
+            return false;
+        };
+
+        window.restoreSmorfia = function() {
+            if (confirm("Restore original smorfia?")) {
+                const androidApi = typeof getAndroidInterface === 'function' ? getAndroidInterface() : null;
+                if (androidApi && typeof androidApi.restoreSmorfiaFromBackup === 'function') {
+                    androidApi.restoreSmorfiaFromBackup();
+                }
+
+                setTimeout(() => {
+                    if (typeof updateNapButtonLabel === 'function') {
+                        updateNapButtonLabel();
+                    }
+                }, 500);
+            }
+        };
+    </script>
+</head>
+<body>
+
+<!-- 1. START SCREEN -->
+<div id="screen-start" class="screen active-screen">
+    <h1>TOMBOLA FAMILY</h1>
+    <a href="https://antonio194509.github.io/antonio194509/caffe.html" style="display:block;width:85%;max-width:340px;padding:12px;margin:8px auto 12px auto;background:#0288D1;color:#ffffff;font-weight:bold;font-size:0.9rem;border-radius:10px;text-decoration:none;box-shadow:0 3px 8px rgba(0,0,0,0.4);">
+  📖 PRIMA DI INIZIARE: LEGGIMI<br><span style="font-size:0.8rem;font-weight:normal;">BEFORE START: README</span>
+   </a>
+    <button class="btn-main btn-caller" onclick="showScreen('screen-caller-menu')">CALLER</button>
+    <button class="btn-main btn-player" onclick="showScreen('screen-player-setup')">PLAYER</button>
+    <img src="tombola_splash.png" class="logo" alt="Tombola">
+    <h6>The app opens by asking you to choose between the caller and the player.
+        The caller manages the game, draws the numbers, and determines and
+        awards the prizes. The player, on the other hand, participates by purchasing cards on which
+        they mark the drawn numbers and claim prizes. The caller can draw
+        numbers automatically. Three languages are available: Italian, English, and Neapolitan,
+        including a voice mode. The caller has a bag containing
+        the game numbers and draws them. As the number is called out, the app
+        responds with the corresponding *Smorfia* meaning and image, and marks the number on the board. Numbers can also be drawn with a single click. An
+        additional feature allows users to customize the Neapolitan *Smorfia*—
+        resetting both the audio and images—enabling anyone to create their own version
+        in any language and change the associated images.
+        For single-digit numbers, it is best to add a leading zero (01, 02, ...).
+        L'app si apre chiedendoti di scegliere tra il presentatore e il giocatore.
+        Il presentatore è colui che gestisce la tombola, estrae i numeri ,determina e
+        assegna i premi. Il giocatore, invece,gioca acquistando delle cartelle su cui
+        segna i numeri estratti e riscuote il premio. Il presentatore può estrarre i
+        numeri automaticamente.Sono disponibili tre lingue:italiano, inglese e napoletano,
+        anche con modalità vocale.Il presentatore è dotato di un sacchetto contenente
+        i numeri della tombola e li estrae. Pronuncia il numero ad alta voce, l'app
+        risponde con la  smorfia , l'immagine  e segna il numero sul tabellone. Può anche estrarre un numero con un click. Una
+        funzionalità aggiuntiva  è la possibilità di modificare lo smorfia napoletana,
+        ripristinabile sia come audio che come  immagini, in modo che chiunque possa creare lo smorfia che desidera in qualunque lingua cambiando anche l'immagine .
+        Per i numeri a 1 sola cifra è meglio anteporre lo 0 (01,02,...) </h6>
+</div>
+
+<!-- 2. CALLER MENU -->
+<div id="screen-caller-menu" class="screen">
+    <h2>CALLER MENU</h2>
+    <div class="id-container">
+        <label class="id-label">CALLER ID</label>
+        <input type="text" id="caller-id-input-caller" maxlength="6" placeholder="CODE" value="1234">
+    </div>
+    <button class="btn-main btn-caller" onclick="startGame('caller')">START GAME</button>
+    <button class="btn-main" style="background-color: #4CAF50;" onclick="handleEditSmorfiaClick()">EDIT SMORFIA</button>
+    <button class="btn-main" style="background-color: #FFEB3B; color: black;" onclick="restoreSmorfia()">RESTORE SMORFIA</button>
+    <button class="btn-main btn-secondary" onclick="triggerExit()">BACK</button>
+</div>
+
+<!-- 3. PLAYER SETUP -->
+<div id="screen-player-setup" class="screen">
+    <h2>CHOOSE YOUR CARDS</h2>
+    <div class="id-container">
+        <label class="id-label">CALLER ID</label>
+        <input type="text" id="caller-id-input" maxlength="6" placeholder="CODE" value="1234" onblur="onPlayerIdEntered()">
+    </div>
+
+    <div id="card-grid-container" class="cards-grid-container">
+        <!-- Generato via JS: 72 cartelle -->
+    </div>
+
+    <p id="cards-count-info" style="font-size: 1.0rem; margin-top: 10px; color: #ffc107; font-weight: bold;">Selected: 0/6</p>
+
+    <div class="player-setup-footer">
+        <button class="btn-main btn-player" onclick="startGame('player')" style="width: 45%;">START</button>
+        <button class="btn-main btn-secondary" onclick="triggerExit()" style="width: 45%;">BACK</button>
+    </div>
+</div>
+
+<!-- 4. GAME SCREEN -->
+<div id="screen-game" class="screen" style="padding: 0; justify-content: flex-start;">
+    <div class="app-header" id="header-title">VOICE TOMBOLA</div>
+
+    <div class="number-display">
+        <div id="numero">0</div>
+        <img id="smorfia-mini" src="" alt="">
+        <div id="frase-area">
+            <div id="frase">READY?</div>
+        </div>
+        <!-- STOP button for caller here, will be moved or hidden for player -->
+        <button id="main-stop-btn" class="btn-stop" onclick="triggerExit()">STOP</button>
+    </div>
+
+    <div class="tabellone-container">
+        <div id="live-controls" style="padding: 10px; width: 100%; display: none;">
+            <button class="btn-game" style="background:#d32f2f; width:45%;" onclick="getAndroidInterface()?.checkAndStartListening()">🎤 LISTEN NOW</button>
+            <button class="btn-game" style="background:#1976d2; width:45%;" onclick="getAndroidInterface()?.startLiveAutomatica()">🔊 LIVE AUTO</button>
+        </div>
+
+        <table class="tab" id="tabellone"></table>
+
+        <div id="player-view">
+            <div class="player-header">
+                <h4>PLAYER CARDS</h4>
+                <button class="btn-stop" onclick="triggerExit()">STOP</button>
+            </div>
+            <div id="cartelle-container"></div>
+        </div>
+    </div>
+
+    <div class="toolbar" id="game-toolbar">
+        <div class="toolbar-row" id="row-extraction">
+            <button class="btn-game" id="btn-estrai" onclick="estrai()">🎤 VOICE</button>
+            <select id="select-interval" onchange="if(timerAuto) { stopAuto(); startAuto(); }" style="padding: 3px; border-radius: 5px; font-size: 0.8rem;">
+                <option value="5000">5s</option>
+                <option value="7000" selected>7s</option>
+                <option value="10000">10s</option>
+                <option value="15000">15s</option>
+            </select>
+            <button class="btn-game" id="btn-auto" style="background:#fbc02d; color:#000;" onclick="toggleAuto()">AUTO: OFF</button>
+        </div>
+        <div class="toolbar-row" id="row-languages">
+            <button id="lang-it" class="btn-game btn-lang" onclick="setLanguage('it')">ITA</button>
+            <button id="lang-en" class="btn-game btn-lang" onclick="setLanguage('en')">ENG</button>
+            <button id="lang-nap" class="btn-game btn-lang" onclick="setLanguage('nap')">NAP</button>
+        </div>
+    </div>
+</div>
+
+<!-- 5. EDIT SCREEN -->
+<div id="screen-edit" class="screen" style="padding: 10px 5px; flex-direction: column; align-items: center; justify-content: flex-start; overflow-y: auto;">
+    <h2 style="margin: 4px 0; color: #ffc107;">MODIFY SMORFIA</h2>
+    <p style="font-size: 0.85rem; color: #ffc107; margin: 2px 0 8px;">CHOOSE NUMBER (1-90, enter 0 to exit):</p>
+
+    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px; width: 95%; max-width: 400px; justify-content: center;">
+        <label style="font-weight: bold; color: #fff; font-size: 1rem;">N° SMORFIA:</label>
+        <input type="number" id="inputNumero" min="0" max="90" value="1" oninput="onModNumeroChanged()" style="width: 75px; padding: 6px; font-size: 1.2rem; font-weight: 900; text-align: center; border-radius: 5px; border: 2px solid #ffc107; background: #222; color: #fff;">
+    </div>
+
+    <!-- IMAGE PREVIEW & EDIT/RESTORE BUTTONS -->
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 8px;">
+        <img id="ivSmorfia" src="smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
+        <div style="display: flex; gap: 6px; justify-content: center;">
+            <input type="file" id="inputImageFile" accept="image/png, image/jpeg" style="display: none;" onchange="onModImageSelected(event)">
+            <button class="btn-game" style="background: #ff9800; font-size: 0.8rem; padding: 5px 8px;" onclick="document.getElementById('inputImageFile').click()">🖼️ EDIT IMAGE SMORFIA</button>
+            <button class="btn-game" style="background: #d32f2f; font-size: 0.8rem; padding: 5px 8px;" onclick="resetModImage()">🔄 RESTORE IMAGE</button>
+        </div>
+    </div>
+
+    <div style="width: 95%; max-width: 400px; margin-bottom: 10px;">
+        <label style="display: block; font-size: 0.8rem; color: #ffc107; margin-bottom: 3px; text-align: left; font-weight: bold;">TXT SMORFIA:</label>
+        <input type="text" id="NomeSmorfia" style="width: 100%; padding: 8px; font-size: 1.05rem; font-weight: bold; border-radius: 5px; border: 2px solid #4a76a8; background: #111; color: #fff; text-transform: uppercase;">
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; width: 95%; max-width: 400px; margin-bottom: 12px; gap: 5px;">
+        <button id="btnMicrofono" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #d32f2f; font-size: 0.85rem;" onclick="toggleModRecord()">🎤 RECORD</button>
+        <button id="btnAscolta" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #1976d2; font-size: 0.85rem;" onclick="playModAudio()">▶️ AUDIO</button>
+        <button id="btnSave" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #2e7d32; font-size: 0.85rem;" onclick="saveModSmorfia()">💾 SAVE</button>
+    </div>
+
+    <button class="btn-main btn-secondary" style="width: 80%; max-width: 300px; padding: 10px;" onclick="closeModSmorfia()">BACK (0)</button>
+</div>
+
+<!-- LARGE SMORFIA OVERLAY -->
+<div id="large-smorfia-overlay" onclick="this.style.display='none'">
+    <img id="large-smorfia-img" src="" alt="Smorfia">
+    <div id="large-smorfia-num"></div>
+</div>
+
+<script src="cartelle.js"></script>
+<script src="smorfia_it.js"></script>
+<script src="smorfia_en.js"></script>
+<script src="smorfia_nap.js"></script>
+
+<script>
+    let estrazione = [];
+    let estrazioneVoice = []; // Traccia numeri estratti via voce
+    let lingua = 'it';
+    let timerAuto = null;
+    let userRole = 'caller';
+    let chosenCardIds = [];
+    let smorfiaType = 1;
+    let isListening = false;
+
+    function getAndroidInterface() { return window.Android || window.android || null; }
+
+    function triggerExit() {
+        const android = getAndroidInterface();
+        if (userRole === 'caller') {
+            if (window.callerIp) {
+                const req = JSON.stringify({ action: "resetGame" });
+                android?.sendGameRequest(window.callerIp, req);
+            }
+            android?.releaseLocalCaller?.();
+        } else if (userRole === 'player' && window.callerIp) {
+            chosenCardIds.forEach(cardId => {
+                const req = JSON.stringify({ action: "releaseCard", cardId: cardId });
+                android?.sendGameRequest(window.callerIp, req);
+            });
+        }
+
+        if (android && typeof android.showAdAndReload === 'function') {
+            android.showAdAndReload();
+        } else {
+            location.reload();
+        }
+    }
+
+    function showAlert(msg) {
+        alert(msg);
+    }
+
+    let cardPollInterval = null;
+
+    function showScreen(screenId) {
+        if (screenId === 'screen-game') { updateNapButtonLabel(); }
+        if (screenId === 'screen-player-setup') {
+            chosenCardIds = []; // Resetta selezioni all'ingresso
+            occupiedCards = [];
+            onlineOccupiedMap = {};
+            renderCardGrid();
+            onPlayerIdEntered();
+            initWebRealtimeSync();
+
+            // Polling velocissimo in tempo reale ogni 0.4 secondi per sincronizzazione immediata
+            if (cardPollInterval) clearInterval(cardPollInterval);
+            cardPollInterval = setInterval(fetchOccupiedCards, 400);
+        } else {
+            if (cardPollInterval) {
+                clearInterval(cardPollInterval);
+                cardPollInterval = null;
+            }
+        }
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
+        document.getElementById(screenId).classList.add('active-screen');
+    }
+
+    let originalSmorfiaNapBackup = null;
+    let modMediaRecorder = null;
+    let modAudioChunks = [];
+    let modRecordedAudioMap = {};
+    let modSelectedImageMap = {};
+    let isModRecording = false;
+
+    function initSmorfiaBackup() {
+        if (!originalSmorfiaNapBackup && typeof window.SMORFIA_NAP !== 'undefined') {
+            originalSmorfiaNapBackup = { ...window.SMORFIA_NAP };
+        }
+        try {
+            const savedCustomNap = localStorage.getItem('custom_smorfia_nap');
+            if (savedCustomNap) {
+                window.SMORFIA_NAP = JSON.parse(savedCustomNap);
+            }
+        } catch(e){}
+    }
+    setTimeout(initSmorfiaBackup, 100);
+
+    function closeModSmorfia() {
+        if (isModRecording) stopModRecording();
+        showScreen('screen-caller-menu');
+    }
+
+    function handleEditSmorfiaClick() {
+        console.log("Edit Smorfia button clicked.");
+        initSmorfiaBackup();
+        showScreen('screen-edit');
+        onModNumeroChanged();
+    }
+
+    function onModNumeroChanged() {
+        const input = document.getElementById('inputNumero');
+        if (!input) return;
+        const n = parseInt(input.value);
+
+        if (n === 0) {
+            closeModSmorfia();
+            return;
+        }
+
+        if (isNaN(n) || n < 1 || n > 90) return;
+
+        const key = String(n).padStart(2, '0');
+
+        const img = document.getElementById('ivSmorfia');
+        if (img) {
+            const newlySelectedImg = modSelectedImageMap[key];
+            const savedCustomImg = localStorage.getItem('custom_img_' + key);
+            img.src = newlySelectedImg || savedCustomImg || ("smorfia/" + key + ".png");
+        }
+
+        initSmorfiaBackup();
+        const customMap = window.SMORFIA_NAP || {};
+        const currentText = customMap[key] || customMap[n] || "";
+        const nameInput = document.getElementById('NomeSmorfia');
+        if (nameInput) nameInput.value = currentText;
+    }
+
+    function onModImageSelected(e) {
+        const input = document.getElementById('inputNumero');
+        const n = parseInt(input ? input.value : '0');
+        if (isNaN(n) || n < 1 || n > 90) return;
+        const key = String(n).padStart(2, '0');
+
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+            modSelectedImageMap[key] = evt.target.result;
+            const img = document.getElementById('ivSmorfia');
+            if (img) img.src = evt.target.result;
+            showAlert("Image selected for n. " + key + "! Click SAVE to confirm.");
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function resetModImage() {
+        const input = document.getElementById('inputNumero');
+        const n = parseInt(input ? input.value : '0');
+        if (isNaN(n) || n < 1 || n > 90) return;
+        const key = String(n).padStart(2, '0');
+
+        delete modSelectedImageMap[key];
+        localStorage.removeItem('custom_img_' + key);
+
+        const img = document.getElementById('ivSmorfia');
+        if (img) img.src = "smorfia/" + key + ".png";
+
+        showAlert("Original image PNG restored for n. " + key + "!");
+    }
+
+    function toggleModRecord() {
+        if (isModRecording) {
+            stopModRecording();
+        } else {
+            startModRecording();
+        }
+    }
+
+    function startModRecording() {
+        const input = document.getElementById('inputNumero');
+        const n = parseInt(input ? input.value : '0');
+        if (isNaN(n) || n < 1 || n > 90) {
+            showAlert("Please enter a valid number between 1 and 90!");
+            return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showAlert("Microphone recording not supported in this browser.");
+            return;
+        }
+
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+            modAudioChunks = [];
+            modMediaRecorder = new MediaRecorder(stream);
+            modMediaRecorder.ondataavailable = e => modAudioChunks.push(e.data);
+            modMediaRecorder.onstop = () => {
+                const blob = new Blob(modAudioChunks, { type: 'audio/mp3' });
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const key = String(n).padStart(2, '0');
+                    modRecordedAudioMap[key] = reader.result;
+                    showAlert("Audio recording completed for n. " + key + "! Click SAVE to confirm.");
+                };
+                reader.readAsDataURL(blob);
+                stream.getTracks().forEach(t => t.stop());
+            };
+
+            modMediaRecorder.start();
+            isModRecording = true;
+            const btn = document.getElementById('btnMicrofono');
+            if (btn) {
+                btn.innerText = "⏹️ STOP";
+                btn.style.background = "#ff9800";
+            }
+
+            setTimeout(() => {
+                if (isModRecording) stopModRecording();
+            }, 4000);
+        }).catch(err => {
+            showAlert("Microphone access error: " + err.message);
+        });
+    }
+
+    function stopModRecording() {
+        if (modMediaRecorder && isModRecording) {
+            try { modMediaRecorder.stop(); } catch(e){}
+        }
+        isModRecording = false;
+        const btn = document.getElementById('btnMicrofono');
+        if (btn) {
+            btn.innerText = "🎤 RECORD";
+            btn.style.background = "#d32f2f";
+        }
+    }
+
+    function playModAudio() {
+        const input = document.getElementById('inputNumero');
+        const n = parseInt(input ? input.value : '0');
+        if (isNaN(n) || n < 1 || n > 90) return;
+        const key = String(n).padStart(2, '0');
+
+        const newlyRecorded = modRecordedAudioMap[key];
+        const savedCustom = localStorage.getItem('custom_audio_' + key);
+        const audioSrc = newlyRecorded || savedCustom || ("audio/" + key + ".mp3");
+
+        const audio = new Audio(audioSrc);
+        audio.play().catch(e => showAlert("Unable to play audio for n. " + key));
+    }
+
+    function saveModSmorfia() {
+        const input = document.getElementById('inputNumero');
+        const n = parseInt(input ? input.value : '0');
+        if (isNaN(n) || n < 1 || n > 90) return;
+
+        const key = String(n).padStart(2, '0');
+        const nameInput = document.getElementById('NomeSmorfia');
+        const newTitle = nameInput ? nameInput.value.trim() : "";
+
+        if (newTitle) {
+            initSmorfiaBackup();
+            window.SMORFIA_NAP[key] = newTitle;
+            localStorage.setItem('custom_smorfia_nap', JSON.stringify(window.SMORFIA_NAP));
+        }
+
+        if (modRecordedAudioMap[key]) {
+            localStorage.setItem('custom_audio_' + key, modRecordedAudioMap[key]);
+        }
+
+        if (modSelectedImageMap[key]) {
+            localStorage.setItem('custom_img_' + key, modSelectedImageMap[key]);
+        }
+
+        updateNapButtonLabel();
+        showAlert("Smorfia n. " + key + " saved successfully!");
+    }
+
+    function restoreSmorfia() {
+        if (confirm("Restore original Smorfia?")) {
+            const android = getAndroidInterface();
+            if (android && typeof android.restoreSmorfiaFromBackup === 'function') {
+                android.restoreSmorfiaFromBackup();
+            } else {
+                localStorage.removeItem('custom_smorfia_nap');
+                if (originalSmorfiaNapBackup) {
+                    window.SMORFIA_NAP = { ...originalSmorfiaNapBackup };
+                }
+            }
+            showAlert("Original Smorfia restored!");
+            setTimeout(updateNapButtonLabel, 500);
+        }
+    }
+
+    function updateNapButtonLabel() {
+        const android = getAndroidInterface();
+        let isCustom = false;
+        if (android && typeof android.isSmorfiaCustomized === 'function') {
+            isCustom = android.isSmorfiaCustomized();
+        } else {
+            isCustom = !!localStorage.getItem('custom_smorfia_nap');
+        }
+        const napBtn = document.getElementById('lang-nap');
+        if (napBtn) {
+            napBtn.innerText = isCustom ? 'OWN' : 'NAP';
+        }
+    }
+
+    // --- LOGICA GRIGLIA CARTELLE CON CICLI FOR PER PLAYER E CARTELLE ---
+    let occupiedCards = [];
+    function getClientId() {
+        let id = localStorage.getItem('tombola_client_id');
+        if (!id) {
+            id = 'player_' + Math.random().toString(36).substring(2, 9);
+            localStorage.setItem('tombola_client_id', id);
+        }
+        return id;
+    }
+    window.clientId = getClientId();
+    window.playerNum = window.playerNum || 1;
+    window.totalPlayers = window.totalPlayers || 1;
+   
+        // --- SCELTA MODALITÀ PLAYER (MANUALE vs AUTO WI-FI) ---
+    window.playerAutoMarkWifi = false; // Default: MANUALE (segna il giocatore col dito)
+    let wifiPollTimer = null;
+
+    function injectWifiChoiceUI() {
+        const setupScreen = document.getElementById('screen-player-setup');
+        if (!setupScreen || document.getElementById('wifi-mode-selector')) return;
+
+        const box = document.createElement('div');
+        box.id = 'wifi-mode-selector';
+        box.style.cssText = 'margin: 10px auto; padding: 10px; background: rgba(0,0,0,0.35); border-radius: 10px; max-width: 340px; text-align: center; color: #fff;';
+        box.innerHTML = `
+            <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; color: #FFEB3B;">
+                📶 SEGNATURA NUMERI / NUMBER MARKING:
+            </div>
+            <div style="display: flex; gap: 8px; justify-content: center;">
+                <button type="button" id="btn-mode-manual" onclick="setPlayerAutoMark(false)"
+                    style="flex:1; padding: 10px; border-radius: 8px; border: 2px solid #fff; background: #2E7D32; color: #fff; font-weight: bold; cursor: pointer;">
+                    👆 MANUALE<br><span style="font-size:0.75rem; font-weight:normal;">(Segno io / Manual)</span>
+                </button>
+                <button type="button" id="btn-mode-wifi" onclick="setPlayerAutoMark(true)"
+                    style="flex:1; padding: 10px; border-radius: 8px; border: 2px solid transparent; background: #455A64; color: #cfd8dc; font-weight: bold; cursor: pointer;">
+                    📶 AUTO Wi-Fi<br><span style="font-size:0.75rem; font-weight:normal;">(Dal Caller / Auto)</span>
+                </button>
+            </div>
+        `;
+
+        const gridContainer = document.getElementById('card-grid-container');
+        if (gridContainer && gridContainer.parentNode) {
+            gridContainer.parentNode.insertBefore(box, gridContainer);
+        } else {
+            setupScreen.appendChild(box);
+        }
+    }
+
+    function setPlayerAutoMark(isAuto) {
+        window.playerAutoMarkWifi = isAuto;
+        const btnManual = document.getElementById('btn-mode-manual');
+        const btnWifi = document.getElementById('btn-mode-wifi');
+        if (btnManual && btnWifi) {
+            if (isAuto) {
+                btnWifi.style.background = '#0288D1';
+                btnWifi.style.color = '#fff';
+                btnWifi.style.borderColor = '#fff';
+                btnManual.style.background = '#455A64';
+                btnManual.style.color = '#cfd8dc';
+                btnManual.style.borderColor = 'transparent';
+            } else {
+                btnManual.style.background = '#2E7D32';
+                btnManual.style.color = '#fff';
+                btnManual.style.borderColor = '#fff';
+                btnWifi.style.background = '#455A64';
+                btnWifi.style.color = '#cfd8dc';
+                btnWifi.style.borderColor = 'transparent';
+            }
+        }
+    }
+   
+    
+    let webEventSource = null;
+    let onlineOccupiedMap = {};
+
+    function initWebRealtimeSync() {
+        const callerIdInput = document.getElementById('caller-id-input') || document.getElementById('caller-id-input-caller');
+        const callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '1234';
+        const topic = 'voicetombola_' + (callerId || '1234');
+
+        if (webEventSource) {
+            try { webEventSource.close(); } catch(e){}
+            webEventSource = null;
+        }
+
+        try {
+            webEventSource = new EventSource('https://ntfy.sh/' + topic + '/sse');
+            webEventSource.onmessage = function(e) {
+                try {
+                    const parsed = JSON.parse(e.data);
+                    if (parsed && parsed.message) {
+                        const msg = JSON.parse(parsed.message);
+                        handleWebRealtimeMsg(msg);
+                    }
+                } catch(err){}
+            };
+        } catch(e){}
+
+        // Richiedi subito la sincronizzazione dello stato agli altri giocatori connessi
+        sendWebRealtimeMsg({ action: "requestSync", clientId: window.clientId });
+    }
+
+    function sendWebRealtimeMsg(msgObj) {
+        const callerIdInput = document.getElementById('caller-id-input') || document.getElementById('caller-id-input-caller');
+        const callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '1234';
+        const topic = 'voicetombola_' + (callerId || '1234');
+
+        fetch('https://ntfy.sh/' + topic, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(msgObj)
+        }).catch(e => {});
+    }
+
+    function handleWebRealtimeMsg(msg) {
+        if (!msg || !msg.action) return;
+
+        if (msg.action === "claimCard") {
+            if (msg.clientId !== window.clientId) {
+                onlineOccupiedMap[msg.cardId] = msg.clientId;
+            }
+        } else if (msg.action === "releaseCard") {
+            delete onlineOccupiedMap[msg.cardId];
+        } else if (msg.action === "requestSync" && msg.clientId !== window.clientId) {
+            // Rispondi inviando le cartelle scelte da me
+            chosenCardIds.forEach(cardId => {
+                sendWebRealtimeMsg({ action: "claimCard", cardId: cardId, clientId: window.clientId });
+            });
+        }
+
+        updateOccupiedCardsFromWebMap();
+    }
+
+    function updateOccupiedCardsFromWebMap() {
+        occupiedCards = [];
+        for (let cardId in onlineOccupiedMap) {
+            if (onlineOccupiedMap[cardId] && onlineOccupiedMap[cardId] !== window.clientId) {
+                occupiedCards.push(Number(cardId));
+            }
+        }
+        renderCardGrid();
+    }
+
+    /* 1) Sostituisci renderCardGrid() */
+function renderCardGrid() {
+    const container = document.getElementById('card-grid-container');
+    if (!container) return;
+
+    let html = "";
+    // Consentire la scelta di tutte le 72 cartelle (da 1 a 72)
+    for (let c = 1; c <= 72; c++) {
+        const isSelected = chosenCardIds.includes(c);
+        const isOccupiedByOther = occupiedCards.includes(c) && !isSelected;
+
+        // Se la cartella è già stata scelta da un altro giocatore, SCOMPARE DALLA GRIGLIA!
+        if (isOccupiedByOther) continue;
+
+        html += `
+            <div id="card-flag-${c}"
+                 class="card-flag ${isSelected ? 'selected' : ''}"
+                 onclick="toggleCardSelection(${c})">
+                ${c}
+            </div>`;
+    }
+
+    container.innerHTML = html;
+    document.getElementById('cards-count-info').innerText = `Selected: ${chosenCardIds.length}/6`;
+}
+
+/* 2) Sostituisci toggleCardSelection(id) */
+function toggleCardSelection(id) {
+    const nid = Number(id);
+
+    if (occupiedCards.includes(nid) && !chosenCardIds.includes(nid)) {
+        showAlert("Card already selected by another player!");
+        return;
+    }
+
+    const index = chosenCardIds.indexOf(nid);
+    if (index >= 0) {
+        chosenCardIds.splice(index, 1);
+        releaseCardOnServer(nid);
+    } else {
+        if (chosenCardIds.length >= 6) {
+            showAlert("You can select maximum 6 cards!");
+            return;
+        }
+        chosenCardIds.push(nid);
+        claimCardOnServer(nid);
+    }
+
+    renderCardGrid();
+}
+
+    function onPlayerIdEntered() {
+        const callerIdInput = document.getElementById('caller-id-input');
+        const callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '';
+        if (callerId && callerId.length >= 3) {
+            const android = getAndroidInterface();
+            if (android && typeof android.checkLocalCaller === 'function') {
+                window.pendingRole = 'grid_update';
+                window.pendingId = callerId;
+                android.checkLocalCaller(callerId);
+            }
+        }
+    }
+
+    function fetchOccupiedCards() {
+        const android = getAndroidInterface();
+        if (!android) {
+            updateOccupiedCardsFromWebMap();
+            return;
+        }
+        if (!window.callerIp) {
+            onPlayerIdEntered();
+            updateOccupiedCardsFromWebMap();
+            return;
+        }
+        const req = JSON.stringify({ action: "getOccupied", clientId: window.clientId });
+        android.sendGameRequest(window.callerIp, req);
+    }
+
+    function claimCardOnServer(id) {
+        const android = getAndroidInterface();
+        onlineOccupiedMap[id] = window.clientId;
+        sendWebRealtimeMsg({ action: "claimCard", cardId: id, clientId: window.clientId });
+
+        if (android) {
+            if (!window.callerIp) {
+                onPlayerIdEntered();
+            } else {
+                const req = JSON.stringify({ action: "claimCard", cardId: id, clientId: window.clientId });
+                android.sendGameRequest(window.callerIp, req);
+            }
+        }
+    }
+
+    function releaseCardOnServer(id) {
+        const android = getAndroidInterface();
+        delete onlineOccupiedMap[id];
+        sendWebRealtimeMsg({ action: "releaseCard", cardId: id, clientId: window.clientId });
+
+        if (android) {
+            if (window.callerIp) {
+                const req = JSON.stringify({ action: "releaseCard", cardId: id, clientId: window.clientId });
+                android.sendGameRequest(window.callerIp, req);
+            }
+        }
+    }
+
+    window.addEventListener('storage', fetchOccupiedCards);
+
+    window.onLocalCallerChecked = function(isActive, hostIp) {
+        clearTimeout(window.checkTimeout);
+        const role = window.pendingRole;
+        const callerId = window.pendingId;
+
+        if (role === 'caller') {
+            const btn = document.querySelector('#screen-caller-menu .btn-caller');
+            if (btn) {
+                btn.innerText = "START GAME";
+                btn.disabled = false;
+            }
+
+            if (isActive) {
+                alert("WARNING: A presenter is already active for this code on the WiFi/Hotspot network!");
+            } else {
+                getAndroidInterface()?.claimLocalCaller(callerId);
+                window.userRole = role;
+                userRole = role;
+                showScreen('screen-game');
+                initGame();
+            }
+        } else if (role === 'player') {
+            const btn = document.querySelector('#screen-player-setup .btn-player');
+            if (btn) {
+                btn.innerText = "START";
+                btn.disabled = false;
+            }
+
+            if (!isActive) {
+                showAlert("Incorrect CALLER ID or Presenter not found on network! Please enter the exact CALLER ID provided by the Presenter.");
+            } else {
+                window.callerIp = hostIp;
+
+                if (chosenCardIds.length === 0) {
+                    showAlert("Please choose your cards!");
+                    return;
+                }
+
+                window.userRole = role;
+                userRole = role;
+                showScreen('screen-game');
+                initGame();
+                // Assicuriamoci che le cartelle selezionate siano registrate sul server
+                if (chosenCardIds.length > 0) {
+                    chosenCardIds.forEach(id => claimCardOnServer(id));
+                }
+            }
+        } else if (role === 'grid_update') {
+            if (isActive) {
+                window.callerIp = hostIp;
+                fetchOccupiedCards();
+                // Registra subito sul server eventuali cartelle già selezionate prima della connessione
+                if (chosenCardIds.length > 0) {
+                    chosenCardIds.forEach(id => claimCardOnServer(id));
+                }
+            }
+        }
+
+        window.pendingRole = null;
+        window.pendingId = null;
+    };
+
+    function syncPlayerCards() {
+        // Obsoleto, gestito ora durante la selezione o in onLocalCallerChecked
+    }
+
+   window.onGameResponse = function(responseJson) {
+    if (!responseJson) return;
+
+    try {
+        const res = JSON.parse(responseJson);
+
+        if (Array.isArray(res.cards)) {
+            for (let k in onlineOccupiedMap) {
+                if (onlineOccupiedMap[k] === "server_occupied") {
+                    delete onlineOccupiedMap[k];
+                }
+            }
+            const serverCards = res.cards.map(x => Number(x)).filter(n => !isNaN(n));
+            serverCards.forEach(cardId => {
+                if (!chosenCardIds.includes(cardId)) {
+                    onlineOccupiedMap[cardId] = "server_occupied";
+                }
+            });
+            updateOccupiedCardsFromWebMap();
+        }
+
+        if (res.status === "error") {
+            if (res.message && res.message.includes("Maximum 6 online players allowed")) {
+                showAlert(res.message);
+                triggerExit();
+            } else if (res.message === "Card already taken") {
+                if (res.cardId !== undefined && res.cardId !== null) {
+                    const cid = Number(res.cardId);
+                    chosenCardIds = chosenCardIds.filter(id => Number(id) !== cid);
+                }
+                showAlert("Card already in play!");
+                fetchOccupiedCards();
+            } else {
+                showAlert("Server Error: " + (res.message || "unknown error"));
+            }
+        }
+    } catch (e) {
+        console.error("onGameResponse parse error:", e, responseJson);
+    }
+};
+
+    function initGame() {
+        estrazione = [];
+        document.getElementById('numero').innerText = "0";
+        document.getElementById('frase').innerText = "READY?";
+        document.getElementById('smorfia-mini').style.display = 'none';
+        buildTabellone();
+        setLanguage('it');
+
+        const mainStop = document.getElementById('main-stop-btn');
+        const gameToolbar = document.getElementById('game-toolbar');
+
+               const screenGame = document.getElementById('screen-game');
+        screenGame.classList.remove('caller-mode', 'player-mode');
+
+        if (userRole === 'caller') {
+            screenGame.classList.add('caller-mode');
+            document.getElementById('header-title').innerText = "FAMILY CALLER";
+            document.getElementById('live-controls').style.display = 'block';
+            gameToolbar.style.display = 'block';
+            mainStop.style.display = 'block';
+        } else {
+            screenGame.classList.add('player-mode');
+            document.getElementById('header-title').innerText = "PLAYER MODE";
+            document.getElementById('live-controls').style.display = 'none';
+            gameToolbar.style.display = 'block';
+            mainStop.style.display = 'none';
+            createPlayerCards();
+        }
+       }
+
+    function buildTabellone() {
+        let html = "";
+        for (let r = 0; r < 9; r++) {
+            html += "<tr>";
+            for (let c = 1; c <= 10; c++) {
+                let n = (r * 10) + c;
+                html += `<td id="cell-${n}" onclick="gestisciClickCella(${n})">${n}</td>`;
+            }
+            html += "</tr>";
+        }
+        document.getElementById('tabellone').innerHTML = html;
+    }
+
+    function createPlayerCards() {
+        const container = document.getElementById('cartelle-container');
+        if (!container) return;
+
+        let cardsHtml = "";
+        // Se non ci sono cartelle scelte, mostra un messaggio o un contenitore vuoto
+        if (chosenCardIds.length === 0) {
+            container.innerHTML = "<div style='padding:20px; color:white;'>No cards selected!</div>";
+            return;
+        }
+
+        // Always prepare for 6 slots
+        for (let i = 0; i < 6; i++) {
+            const id = chosenCardIds[i];
+            if (id) {
+                const data = CARTELLE[id];
+                if (!data) {
+                    console.error("Card data not found for ID: " + id);
+                    continue;
+                }
+                let grid = "";
+                for (let r = 0; r < 3; r++) {
+                    for (let c = 0; c < 9; c++) {
+                        let val = data[r][c];
+                        grid += `<div class="cell" ${val ? `onclick="marcaturaGiocatore(${val}, this)"` : ''}>${val || ''}</div>`;
+                    }
+                }
+                cardsHtml += `<div class="player-card"><div class="card-side-num">${id}</div><div class="card-grid">${grid}</div></div>`;
+            } else {
+                cardsHtml += `<div class="player-card" style="border-bottom:none; background:transparent;"></div>`;
+            }
+        }
+        container.innerHTML = cardsHtml;
+    }
+
+    function setLanguage(l) {
+        lingua = l;
+        smorfiaType = l === 'it' ? 1 : (l === 'en' ? 2 : 3);
+        document.querySelectorAll('.btn-lang').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('lang-' + l)?.classList.add('active');
+    }
+
+    function parla(frase, numero) {
+        const android = getAndroidInterface();
+        let textToSpeak = (lingua === 'en') ? "Number " + numero + ". " + frase : numero + ". " + frase;
+
+        if (android) {
+            android.stopAudio();
+            if (smorfiaType === 3 && numero >= 1 && numero <= 90) {
+                android.playAudio(`audio/${String(numero).padStart(2, '0')}.mp3`);
+            } else {
+                android.speak(textToSpeak, lingua === 'en' ? 'en-US' : 'it-IT');
+            }
+        } else {
+            // FALLBACK PER iOS / BROWSER GENERICO
+            if (smorfiaType === 3 && numero >= 1 && numero <= 90) {
+                const key = String(numero).padStart(2, '0');
+                const customAudio = localStorage.getItem('custom_audio_' + key);
+                const audioSrc = customAudio ? customAudio : `audio/${key}.mp3`;
+                const audio = new Audio(audioSrc);
+                audio.play().catch(e => console.log("Audio play blocked"));
+            } else {
+                const msg = new SpeechSynthesisUtterance(textToSpeak);
+                msg.lang = lingua === 'en' ? 'en-US' : 'it-IT';
+                window.speechSynthesis.speak(msg);
+            }
+        }
+    }
+
+    window.onSpeechResult = function(text) {
+        if (!text) return;
+        const cleaned = String(text).trim().toLowerCase();
+        const n = parolaToNumero(cleaned);
+        if (!isNaN(n) && n >= 1 && n <= 90 && !estrazione.includes(n)) {
+            estrazione.push(n);
+            estrazioneVoice.push(n); // Segna come estratto via voce
+            aggiornaUI(n);
+        }
+    };
+
+    let webSpeechRecognizer = null;
+
+    function startWebSpeechListening() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            showAlert("Microphone listening not supported in this browser. Please use Chrome or Edge.");
+            isListening = false;
+            return;
+        }
+
+        if (!isListening) {
+            if (webSpeechRecognizer) {
+                try { webSpeechRecognizer.stop(); } catch(e){}
+                webSpeechRecognizer = null;
+            }
+            const btn = document.getElementById('btn-estrai');
+            if (btn) {
+                btn.innerText = "🎤 VOICE";
+                btn.classList.remove('btn-voice-on');
+            }
+            return;
+        }
+
+        try {
+            if (!webSpeechRecognizer) {
+                webSpeechRecognizer = new SpeechRecognition();
+                webSpeechRecognizer.lang = (lingua === 'en') ? 'en-US' : 'it-IT';
+                webSpeechRecognizer.continuous = true;
+                webSpeechRecognizer.interimResults = false;
+
+                webSpeechRecognizer.onstart = function() {
+                    const btn = document.getElementById('btn-estrai');
+                    if (btn) {
+                        btn.innerText = "🎤 VOICE ON";
+                        btn.classList.add('btn-voice-on');
+                    }
+                };
+
+                webSpeechRecognizer.onresult = function(event) {
+                    const lastResultIndex = event.results.length - 1;
+                    const transcript = event.results[lastResultIndex][0].transcript;
+                    if (typeof window.onSpeechResult === 'function') {
+                        window.onSpeechResult(transcript);
+                    }
+                };
+
+                webSpeechRecognizer.onerror = function(event) {
+                    console.log("Speech recognition error:", event.error);
+                };
+
+                webSpeechRecognizer.onend = function() {
+                    if (isListening) {
+                        try {
+                            webSpeechRecognizer.start();
+                        } catch(e) {
+                            setTimeout(() => {
+                                if (isListening) {
+                                    try { webSpeechRecognizer.start(); } catch(err){}
+                                }
+                            }, 300);
+                        }
+                    } else {
+                        const btn = document.getElementById('btn-estrai');
+                        if (btn) {
+                            btn.innerText = "🎤 VOICE";
+                            btn.classList.remove('btn-voice-on');
+                        }
+                        webSpeechRecognizer = null;
+                    }
+                };
+            }
+
+            webSpeechRecognizer.start();
+        } catch(e) {
+            console.log("Speech recognition start error:", e);
+        }
+    }
+
+    function estrai() {
+        const btn = document.getElementById('btn-estrai');
+        if (userRole === 'caller') {
+            if (timerAuto) {
+                stopAuto(); // Se era in AUTO, fermalo prima di passare a VOICE
+            }
+
+            isListening = !isListening;
+            if (isListening) {
+                btn.innerText = "🎤 VOICE ON";
+                btn.classList.add('btn-voice-on');
+                const android = getAndroidInterface();
+                if (android && typeof android.checkAndStartListening === 'function') {
+                    android.checkAndStartListening();
+                } else {
+                    startWebSpeechListening();
+                }
+            } else {
+                btn.innerText = "🎤 VOICE";
+                btn.classList.remove('btn-voice-on');
+                if (webSpeechRecognizer) {
+                    try { webSpeechRecognizer.stop(); } catch(e){}
+                    webSpeechRecognizer = null;
+                }
+            }
+        } else {
+            estraiRandom();
+        }
+    }
+
+    function estraiRandom() {
+        if (estrazione.length >= 90) { stopAuto(); return; }
+        let n;
+        do { n = Math.floor(Math.random() * 90) + 1; } while (estrazione.includes(n));
+        estrazione.push(n);
+        aggiornaUI(n);
+    }
+
+    function aggiornaUI(n) {
+        mostraIconaGrande(n);
+        let nm = getAndroidInterface()?.getCustomTitle(n);
+        if (!nm) {
+            if (lingua === 'en') nm = SMORFIA_EN[String(n).padStart(2, '0')];
+            else if (lingua === 'nap') nm = SMORFIA_NAP[String(n).padStart(2, '0')];
+            else nm = SMORFIA_IT[String(n).padStart(2, '0')];
+        }
+
+        const mini = document.getElementById('smorfia-mini');
+        if (mini) {
+            mini.src = "./smorfia/" + String(n).padStart(2, '0') + ".png";
+            mini.style.display = 'block';
+        }
+
+        document.getElementById('numero').innerText = n;
+        document.getElementById('frase').innerText = nm || "";
+        document.querySelectorAll('.tab td').forEach(t => t.classList.remove('ultimo'));
+        document.getElementById('cell-' + n)?.classList.add('estratto', 'ultimo');
+
+        // SOLO IL CALLER PARLA
+        if (userRole === 'caller') {
+            parla(nm, n);
+        }
+    }
+
+    function marcaturaGiocatore(n, el) {
+        if (!el) return;
+        const wasMarked = el.classList.contains('marked');
+        el.classList.toggle('marked');
+
+        // Se stiamo segnando il numero (non togliendo il segno), mostriamo l'icona e il banner
+        if (!wasMarked) {
+            aggiornaUI(n);
+        }
+    }
+
+    function mostraIconaGrande(n) {
+        var o = document.getElementById('large-smorfia-overlay');
+        var i = document.getElementById('large-smorfia-img');
+        var m = document.getElementById('large-smorfia-num');
+        if (o && i && m) {
+            i.src = "./smorfia/" + String(n).padStart(2, '0') + ".png";
+            m.innerText = n;
+            o.style.display = 'flex';
+            setTimeout(() => o.style.display = 'none', 3000);
+        }
+    }
+
+    function parolaToNumero(text) {
+        if (!text) return NaN;
+        let s = text.toLowerCase().trim().replace(/[.,?']/g, '');
+
+        // 1. Prima gestisci frasi o cifre con zero iniziale ("01", "02", "zero uno", ecc.)
+        const zeroWords = {
+            'zero uno': 1, 'zero1': 1, '01': 1,
+            'zero due': 2, 'zero2': 2, '02': 2,
+            'zero tre': 3, 'zero3': 3, '03': 3,
+            'zero quattro': 4, 'zero4': 4, '04': 4,
+            'zero cinque': 5, 'zero5': 5, '05': 5,
+            'zero sei': 6, 'zero6': 6, '06': 6,
+            'zero sette': 7, 'zero7': 7, '07': 7,
+            'zero otto': 8, 'zero8': 8, '08': 8,
+            'zero nove': 9, 'zero9': 9, '09': 9
+        };
+        for (let zw in zeroWords) {
+            if (s.includes(zw)) return zeroWords[zw];
+        }
+
+        // 2. Estrazione cifre con o senza zero iniziale (1-90, 01-90)
+        const matchDigits = s.match(/(?:^|\D)(0?[1-9]|[1-8][0-9]|90)(?:\D|$)/);
+        if (matchDigits) {
+            return parseInt(matchDigits[1], 10);
+        }
+
+        // 3. Mappatura parole italiane ("uno", "due", ..., "dieci", "novanta")
+        const mapping = {
+            'uno': 1, 'due': 2, 'tre': 3, 'tré': 3, 'quattro': 4, 'cinque': 5, 'sei': 6, 'sette': 7, 'otto': 8, 'nove': 9, 'dieci': 10,
+            'undici': 11, 'dodici': 12, 'tredici': 13, 'quattordici': 14, 'quindici': 15, 'sedici': 16, 'diciassette': 17, 'diciotto': 18, 'diciannove': 19, 'venti': 20,
+            'ventuno': 21, 'ventidue': 22, 'ventitré': 23, 'ventitre': 23, 'ventiquattro': 24, 'venticinque': 25, 'ventisei': 26, 'ventisette': 27, 'ventotto': 28, 'ventinove': 29, 'trenta': 30,
+            'trentuno': 31, 'trentadue': 32, 'trentatré': 33, 'trentatre': 33, 'trentaquattro': 34, 'trentacinque': 35, 'trentasei': 36, 'trentasette': 37, 'trentotto': 38, 'trentanove': 39, 'quaranta': 40,
+            'quarantuno': 41, 'quarantadue': 42, 'quarantatré': 43, 'quarantatre': 43, 'quarantaquattro': 44, 'quarantacinque': 45, 'quarantasei': 46, 'quarantasette': 47, 'quarantotto': 48, 'quarantanove': 49, 'cinquanta': 50,
+            'cinquantuno': 51, 'cinquantadue': 52, 'cinquantatré': 53, 'cinquantatre': 53, 'cinquantaquattro': 54, 'cinquantacinque': 55, 'cinquantasei': 56, 'cinquantasette': 57, 'cinquantotto': 58, 'cinquantanove': 59, 'sessanta': 60,
+            'sessantuno': 61, 'sessantadue': 62, 'sessantatré': 63, 'sessantatre': 63, 'sessantaquattro': 64, 'sessantacinque': 65, 'sessantasei': 66, 'sessantasette': 67, 'sessantotto': 68, 'sessantanove': 69, 'settanta': 70,
+            'settantuno': 71, 'settantadue': 72, 'settantatré': 73, 'settantatre': 73, 'settantaquattro': 74, 'settantacinque': 75, 'settantasei': 76, 'settantasette': 77, 'settantotto': 78, 'settantanove': 79, 'ottanta': 80,
+            'ottantuno': 81, 'ottantadue': 82, 'ottantatré': 83, 'ottantatre': 83, 'ottantaquattro': 84, 'ottantacinque': 85, 'ottantasei': 86, 'ottantasette': 87, 'ottantotto': 88, 'ottantanove': 89, 'novanta': 90
+        };
+        const sortedKeys = Object.keys(mapping).sort((a, b) => b.length - a.length);
+        for (let key of sortedKeys) { if (s.includes(key)) return mapping[key]; }
+        return NaN;
+    }
+
+    function gestisciClickCella(n) {
+        const num = parseInt(n, 10);
+        if (isNaN(num) || num < 1 || num > 90) return;
+        if (!estrazione.includes(num)) {
+            estrazione.push(num);
+            aggiornaUI(num);
+        } else if (userRole === 'caller' && estrazioneVoice.includes(num) && isListening && !timerAuto) {
+            annullaNumero(num);
+        }
+    }
+    window.gestisciClickCella = gestisciClickCella;
+
+    function annullaNumero(n) {
+        const msgConfirm = (lingua === 'en') ? `Cancel number ${n}?` : `Annullare il numero ${n}?`;
+        if (confirm(msgConfirm)) {
+            estrazione = estrazione.filter(num => num !== n);
+            estrazioneVoice = estrazioneVoice.filter(num => num !== n);
+
+            const cell = document.getElementById('cell-' + n);
+            if (cell) {
+                cell.classList.remove('estratto', 'ultimo');
+            }
+
+            if (parseInt(document.getElementById('numero').innerText) === n) {
+                document.getElementById('numero').innerText = "0";
+                document.getElementById('frase').innerText = (lingua === 'en') ? "CANCELLED" : "ANNULLATO";
+                document.getElementById('smorfia-mini').style.display = 'none';
+            }
+
+            const msgVocale = (lingua === 'en') ? `Number ${n} cancelled` : `Numero ${n} annullato`;
+            parla(msgVocale, "");
+        }
+    }
+
+    function toggleAuto() { if (timerAuto) stopAuto(); else startAuto(); }
+    function startAuto() {
+        if (isListening) {
+            estrai(); // Se il microfono è acceso, spegnilo prima di passare a AUTO
+        }
+        const interval = parseInt(document.getElementById('select-interval').value) || 7000;
+        estraiRandom();
+        timerAuto = setInterval(estraiRandom, interval);
+        document.getElementById('btn-auto').innerText = "AUTO: ON";
+        document.getElementById('btn-auto').style.background = "#d32f2f";
+        document.getElementById('btn-auto').style.color = "#fff";
+    }
+    function stopAuto() { clearInterval(timerAuto); timerAuto = null; document.getElementById('btn-auto').innerText = "AUTO: OFF"; document.getElementById('btn-auto').style.background = "#fbc02d"; document.getElementById('btn-auto').style.color = "#000"; }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const callerIdInputPlayer = document.getElementById('caller-id-input');
+        const callerIdInputCaller = document.getElementById('caller-id-input-caller');
+        const savedId = localStorage.getItem('voice_tombola_caller_id');
+
+        const syncInputs = (val) => {
+            if (callerIdInputPlayer) callerIdInputPlayer.value = val;
+            if (callerIdInputCaller) callerIdInputCaller.value = val;
+            localStorage.setItem('voice_tombola_caller_id', val);
+        };
+
+        if (savedId) syncInputs(savedId);
+
+        [callerIdInputPlayer, callerIdInputCaller].forEach(input => {
+            if (input) {
+                input.addEventListener('input', (e) => {
+                    let val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+                    if (val.length > 6) val = val.substring(0, 6);
+                    syncInputs(val);
+                    if (val.length >= 3) {
+                        onPlayerIdEntered();
+                        initWebRealtimeSync();
+                    }
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
