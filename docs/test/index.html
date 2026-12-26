@@ -1660,11 +1660,25 @@ window.setWifi=function(a){
   clearInterval(window.wifiPollTimer);
   if(userRole==='player'&&a)window.wifiPollTimer=setInterval(()=>{if(window.callerIp)getAndroidInterface()?.sendGameRequest(window.callerIp,JSON.stringify({action:'getDrawn',clientId:window.clientId}));},1500);
 };
-
+window._olc=window.onLocalCallerChecked;
+window.onLocalCallerChecked=function(isActive,hostIp){
+  if(window.pendingRole==='player'&&!window.playerAutoMarkWifi){
+    clearTimeout(window.checkTimeout);
+    if(chosenCardIds.length===0){showAlert("Please choose your cards!");return;}
+    window.userRole='player';userRole='player';showScreen('screen-game');initGame();
+    window.pendingRole=null;window.pendingId=null;return;
+  }
+  window._olc(isActive,hostIp);
+};
 window._a=aggiornaUI;aggiornaUI=n=>{window._a(n);const k=String(n).padStart(2,'0');['smorfia-mini','large-smorfia-img'].forEach(id=>{const e=document.getElementById(id);if(e)e.src='../smorfia/'+k+'.png';});if(userRole==='caller')getAndroidInterface()?.sendGameRequest('127.0.0.1',JSON.stringify({action:'setDrawn',numbers:estrazione}));};
 window._n=annullaNumero;annullaNumero=n=>{window._n(n);if(userRole==='caller')getAndroidInterface()?.sendGameRequest('127.0.0.1',JSON.stringify({action:'setDrawn',numbers:estrazione}));};
-window._i=initGame;initGame=()=>{window._i();clearInterval(window.wifiPollTimer);window.lastWifiMarkedNum=0;if(userRole==='caller')getAndroidInterface()?.sendGameRequest('127.0.0.1',JSON.stringify({action:'setDrawn',numbers:estrazione}));else if(userRole==='player'&&window.playerAutoMarkWifi)window.wifiPollTimer=setInterval(()=>{if(window.callerIp)getAndroidInterface()?.sendGameRequest(window.callerIp,JSON.stringify({action:'getDrawn',clientId:window.clientId}));},1500);};
-window._r=window.onGameResponse;window.onGameResponse=j=>{window._r(j);try{const d=JSON.parse(j).drawn;if(Array.isArray(d)&&userRole==='player'&&window.playerAutoMarkWifi){const l=d.map(Number);document.querySelectorAll('#cartelle-container .cell').forEach(c=>{if(l.includes(+c.innerText))c.classList.add('marked');});if(l.length&&l[l.length-1]!==window.lastWifiMarkedNum){window.lastWifiMarkedNum=l[l.length-1];aggiornaUI(window.lastWifiMarkedNum);}}}catch(e){}};
+window._i=initGame;initGame=()=>{window._i();window.addWifiBox();clearInterval(window.wifiPollTimer);window.lastWifiMarkedNum=0;if(userRole==='caller')setTimeout(()=>getAndroidInterface()?.sendGameRequest('127.0.0.1',JSON.stringify({action:'setDrawn',numbers:estrazione})),800);else if(userRole==='player'&&window.playerAutoMarkWifi)window.wifiPollTimer=setInterval(()=>{if(window.callerIp)getAndroidInterface()?.sendGameRequest(window.callerIp,JSON.stringify({action:'getDrawn',clientId:window.clientId}));},1500);};
+window._r=window.onGameResponse;window.onGameResponse=j=>{
+  try{const res=JSON.parse(j);if(res.status==='error'&&res.message&&res.message.includes('127.0.0.1'))return;}catch(e){}
+  window._r(j);
+  try{const d=JSON.parse(j).drawn;if(Array.isArray(d)&&userRole==='player'&&window.playerAutoMarkWifi){const l=d.map(Number);document.querySelectorAll('#cartelle-container .cell').forEach(c=>{if(l.includes(+c.innerText))c.classList.add('marked');});if(l.length&&l[l.length-1]!==window.lastWifiMarkedNum){window.lastWifiMarkedNum=l[l.length-1];aggiornaUI(window.lastWifiMarkedNum);}}}catch(e){}
+};
+
 
 </script>
 </body>
