@@ -1651,8 +1651,12 @@ window.setWifi=function(a){
   window.playerAutoMarkWifi=a;
   document.querySelectorAll('.bWif').forEach(b=>{b.style.background=a?'#0288D1':'#455A64';b.style.borderColor=a?'#fff':'transparent';});
   document.querySelectorAll('.bMan').forEach(b=>{b.style.background=!a?'#2E7D32':'#455A64';b.style.borderColor=!a?'#fff':'transparent';});
-  if(a)window.startWifiWait(false);else{window.stopWifiWait();clearInterval(window.wifiPollTimer);}
+  if(a){window.startWifiWait(false);chosenCardIds.forEach(id=>window._ccs(id));}
+  else{window.stopWifiWait();clearInterval(window.wifiPollTimer);chosenCardIds.forEach(id=>window._rcs(id));}
 };
+window._ccs=claimCardOnServer;claimCardOnServer=id=>{if(window.playerAutoMarkWifi)window._ccs(id);};
+window._rcs=releaseCardOnServer;releaseCardOnServer=id=>{if(window.playerAutoMarkWifi)window._rcs(id);};
+
 window._olc=window.onLocalCallerChecked;
 window.onLocalCallerChecked=function(isActive,hostIp){
   if(isActive&&hostIp){
@@ -1684,6 +1688,7 @@ window.updateCallerOnlineStats=function(){
     }
   }catch(e){}
 };
+
 window._a=aggiornaUI;aggiornaUI=n=>{window._a(n);const k=String(n).padStart(2,'0');['smorfia-mini','large-smorfia-img'].forEach(id=>{const e=document.getElementById(id);if(e)e.src='../smorfia/'+k+'.png';});if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
 window._n=annullaNumero;annullaNumero=n=>{window._n(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
 window._i=initGame;initGame=()=>{
