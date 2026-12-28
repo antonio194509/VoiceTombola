@@ -1,4 +1,3 @@
-
 package com.anton.voicetombola
 
 import android.util.Log
@@ -7,6 +6,9 @@ import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.io.PrintWriter
+import java.net.DatagramPacket
+import java.net.DatagramSocket
+import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import kotlin.concurrent.thread
@@ -36,6 +38,28 @@ class GameServer(private val port: Int = 8889) {
                 Log.e("GameServer", "Server error", e)
             }
         }
+        startDiscoveryBroadcast()
+    }
+
+    private fun startDiscoveryBroadcast() {
+        thread {
+            try {
+                val socket = DatagramSocket()
+                socket.broadcast = true
+                val data = "VOICETOMBOLA_CALLER_READY".toByteArray()
+                val broadcastAddr = InetAddress.getByName("255.255.255.255")
+                val packet = DatagramPacket(data, data.size, broadcastAddr, 8888)
+                while (running) {
+                    try {
+                        socket.send(packet)
+                    } catch (ignored: Exception) {}
+                    Thread.sleep(1000)
+                }
+                socket.close()
+            } catch (e: Exception) {
+                Log.e("GameServer", "Broadcast error", e)
+            }
+        }
     }
 
     fun stop() {
@@ -47,6 +71,22 @@ class GameServer(private val port: Int = 8889) {
             playerSessions.clear()
             cardOwners.clear()
             drawnNumbers.clear()
+        }
+    }
+
+    fun setDrawnNumbersDirect(numbers: List<Int>) {
+        synchronized(this) {
+            drawnNumbers.clear()
+            drawnNumbers.addAll(numbers)
+        }
+    }
+
+    fun getOnlineSummary(): String {
+        synchronized(this) {
+            return JSONObject()
+                .put("players", playerSessions.size)
+                .put("cards", occupiedCards.size)
+                .toString()
         }
     }
 
@@ -200,3 +240,4 @@ class GameServer(private val port: Int = 8889) {
         }
     }
 }
+

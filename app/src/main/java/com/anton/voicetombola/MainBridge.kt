@@ -28,7 +28,7 @@ class MainBridge(private val context: Context, private val webView: WebView) : T
     private val nsdHelper = NsdHelper(context)
 
     companion object {
-        private var activeServer: GameServer? = null
+        var activeServer: GameServer? = null
     }
 
     @RequiresApi(Build.VERSION_CODES.DONUT)
@@ -41,31 +41,43 @@ class MainBridge(private val context: Context, private val webView: WebView) : T
     }
 
     @JavascriptInterface
-    fun checkLocalCaller(codeOrIp: String) {
-        if (codeOrIp.contains(".")) {
-            thread {
-                var success = false
-                try {
-                    val socket = Socket()
-                    socket.connect(java.net.InetSocketAddress(codeOrIp, 8889), 1500)
-                    socket.close()
-                    success = true
-                } catch (ignored: Exception) {
-                    success = false
-                }
-                webView.post {
-                    val ipArg = if (success) codeOrIp else ""
-                    webView.loadUrl("javascript:onLocalCallerChecked($success, '$ipArg')")
-                }
+    fun updateDrawnNumbers(numbersJson: String) {
+        try {
+            val arr = org.json.JSONArray(numbersJson)
+            val list = mutableListOf<Int>()
+            for (i in 0 until arr.length()) {
+                list.add(arr.getInt(i))
             }
-            return
+            activeServer?.setDrawnNumbersDirect(list)
+        } catch (e: Exception) {
+            Log.e("MainBridge", "Error updating drawn numbers", e)
         }
+    }
 
-        nsdHelper.isCallerActive(codeOrIp) { hostIp ->
+    @JavascriptInterface
+    fun checkLocalCaller(codeOrIp: String) {
+        thread {
+            var foundIp: String? = null
+            try {
+                val socket = java.net.DatagramSocket(null)
+                socket.reuseAddress = true
+                socket.bind(java.net.InetSocketAddress(8888))
+                socket.soTimeout = 2500
+                val buf = ByteArray(128)
+                val packet = java.net.DatagramPacket(buf, buf.size)
+                socket.receive(packet)
+                val msg = String(packet.data, 0, packet.length)
+                if (msg == "VOICETOMBOLA_CALLER_READY") {
+                    foundIp = packet.address.hostAddress
+                }
+                socket.close()
+            } catch (ignored: Exception) {
+            }
+
+            val success = foundIp != null
+            val ipArg = foundIp ?: ""
             webView.post {
-                val isActive = hostIp != null
-                val ipArg = hostIp ?: ""
-                webView.loadUrl("javascript:onLocalCallerChecked($isActive, '$ipArg')")
+                webView.loadUrl("javascript:onLocalCallerChecked($success, '$ipArg')")
             }
         }
     }
@@ -119,6 +131,10 @@ class MainBridge(private val context: Context, private val webView: WebView) : T
                 }
             }
         }
+    }
+    @JavascriptInterface
+    fun getOnlineSummary(): String {
+        return activeServer?.getOnlineSummary() ?: """{"players":0,"cards":0,"details":""}"""
     }
 
     @RequiresApi(Build.VERSION_CODES.LOLLIPOP)

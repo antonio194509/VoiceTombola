@@ -24,8 +24,8 @@ class InfoActivity : AppCompatActivity() {
             insets
         }
 
-          val btnApriGithub = findViewById<Button>(R.id.btnApriGithub)
-                btnApriGithub.setOnClickListener {
+        val btnApriGithub = findViewById<Button>(R.id.btnApriGithub)
+            btnApriGithub.setOnClickListener {
             val url = getString(R.string.url_github)
             val intent = Intent(Intent.ACTION_VIEW, url.toUri())
             startActivity(intent)
