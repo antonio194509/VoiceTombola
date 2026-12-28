@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
@@ -553,7 +553,7 @@
 
     <!-- IMAGE PREVIEW & EDIT/RESTORE BUTTONS -->
     <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 8px;">
-        <img id="ivSmorfia" src="smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
+        <img id="ivSmorfia" src="../smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
         <div style="display: flex; gap: 6px; justify-content: center;">
             <input type="file" id="inputImageFile" accept="image/png, image/jpeg" style="display: none;" onchange="onModImageSelected(event)">
             <button class="btn-game" style="background: #ff9800; font-size: 0.8rem; padding: 5px 8px;" onclick="document.getElementById('inputImageFile').click()">🖼️ EDIT IMAGE SMORFIA</button>
@@ -581,10 +581,10 @@
     <div id="large-smorfia-num"></div>
 </div>
 
-<script src="cartelle.js"></script>
-<script src="smorfia_it.js"></script>
-<script src="smorfia_en.js"></script>
-<script src="smorfia_nap.js"></script>
+<script src="../cartelle.js"></script>
+<script src="../smorfia_it.js"></script>
+<script src="../smorfia_en.js"></script>
+<script src="../smorfia_nap.js"></script>
 
 <script>
     let estrazione = [];
@@ -699,7 +699,7 @@
         if (img) {
             const newlySelectedImg = modSelectedImageMap[key];
             const savedCustomImg = localStorage.getItem('custom_img_' + key);
-            img.src = newlySelectedImg || savedCustomImg || ("smorfia/" + key + ".png");
+            img.src = newlySelectedImg || savedCustomImg || ("../smorfia/" + key + ".png");
         }
 
         initSmorfiaBackup();
@@ -738,7 +738,7 @@
         localStorage.removeItem('custom_img_' + key);
 
         const img = document.getElementById('ivSmorfia');
-        if (img) img.src = "smorfia/" + key + ".png";
+        if (img) img.src = "../smorfia/" + key + ".png";
 
         showAlert("Original image PNG restored for n. " + key + "!");
     }
@@ -892,74 +892,16 @@
     window.clientId = getClientId();
     window.playerNum = window.playerNum || 1;
     window.totalPlayers = window.totalPlayers || 1;
-   
-        // --- SCELTA MODALITÀ PLAYER (MANUALE vs AUTO WI-FI) ---
-    window.playerAutoMarkWifi = false; // Default: MANUALE (segna il giocatore col dito)
-    let wifiPollTimer = null;
-
-    function injectWifiChoiceUI() {
-        const setupScreen = document.getElementById('screen-player-setup');
-        if (!setupScreen || document.getElementById('wifi-mode-selector')) return;
-
-        const box = document.createElement('div');
-        box.id = 'wifi-mode-selector';
-        box.style.cssText = 'margin: 10px auto; padding: 10px; background: rgba(0,0,0,0.35); border-radius: 10px; max-width: 340px; text-align: center; color: #fff;';
-        box.innerHTML = `
-            <div style="font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; color: #FFEB3B;">
-                📶 SEGNATURA NUMERI / NUMBER MARKING:
-            </div>
-            <div style="display: flex; gap: 8px; justify-content: center;">
-                <button type="button" id="btn-mode-manual" onclick="setPlayerAutoMark(false)"
-                    style="flex:1; padding: 10px; border-radius: 8px; border: 2px solid #fff; background: #2E7D32; color: #fff; font-weight: bold; cursor: pointer;">
-                    👆 MANUALE<br><span style="font-size:0.75rem; font-weight:normal;">(Segno io / Manual)</span>
-                </button>
-                <button type="button" id="btn-mode-wifi" onclick="setPlayerAutoMark(true)"
-                    style="flex:1; padding: 10px; border-radius: 8px; border: 2px solid transparent; background: #455A64; color: #cfd8dc; font-weight: bold; cursor: pointer;">
-                    📶 AUTO Wi-Fi<br><span style="font-size:0.75rem; font-weight:normal;">(Dal Caller / Auto)</span>
-                </button>
-            </div>
-        `;
-
-        const gridContainer = document.getElementById('card-grid-container');
-        if (gridContainer && gridContainer.parentNode) {
-            gridContainer.parentNode.insertBefore(box, gridContainer);
-        } else {
-            setupScreen.appendChild(box);
-        }
-    }
-
-    function setPlayerAutoMark(isAuto) {
-        window.playerAutoMarkWifi = isAuto;
-        const btnManual = document.getElementById('btn-mode-manual');
-        const btnWifi = document.getElementById('btn-mode-wifi');
-        if (btnManual && btnWifi) {
-            if (isAuto) {
-                btnWifi.style.background = '#0288D1';
-                btnWifi.style.color = '#fff';
-                btnWifi.style.borderColor = '#fff';
-                btnManual.style.background = '#455A64';
-                btnManual.style.color = '#cfd8dc';
-                btnManual.style.borderColor = 'transparent';
-            } else {
-                btnManual.style.background = '#2E7D32';
-                btnManual.style.color = '#fff';
-                btnManual.style.borderColor = '#fff';
-                btnWifi.style.background = '#455A64';
-                btnWifi.style.color = '#cfd8dc';
-                btnWifi.style.borderColor = 'transparent';
-            }
-        }
-    }
-   
-    
     let webEventSource = null;
     let onlineOccupiedMap = {};
 
+       
     function initWebRealtimeSync() {
         const callerIdInput = document.getElementById('caller-id-input') || document.getElementById('caller-id-input-caller');
         const callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '1234';
         const topic = 'voicetombola_' + (callerId || '1234');
 
+             
         if (webEventSource) {
             try { webEventSource.close(); } catch(e){}
             webEventSource = null;
@@ -1489,7 +1431,7 @@ function toggleCardSelection(id) {
 
         const mini = document.getElementById('smorfia-mini');
         if (mini) {
-            mini.src = "./smorfia/" + String(n).padStart(2, '0') + ".png";
+            mini.src = "../smorfia/" + String(n).padStart(2, '0') + ".png";
             mini.style.display = 'block';
         }
 
@@ -1520,7 +1462,7 @@ function toggleCardSelection(id) {
         var i = document.getElementById('large-smorfia-img');
         var m = document.getElementById('large-smorfia-num');
         if (o && i && m) {
-            i.src = "./smorfia/" + String(n).padStart(2, '0') + ".png";
+            i.src = "./../smorfia/" + String(n).padStart(2, '0') + ".png";
             m.innerText = n;
             o.style.display = 'flex';
             setTimeout(() => o.style.display = 'none', 3000);
@@ -1645,6 +1587,129 @@ function toggleCardSelection(id) {
             }
         });
     });
+
+window.playerAutoMarkWifi=false;window.lastWifiMarkedNum=0;window.wifiPollTimer=null;window.wifiWaitTimer=null;window.callerStatsTimer=null;
+const wifiSvg=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`;
+window.addWifiBox=function(){
+  const html=`<div style="margin:6px auto;text-align:center"><button type="button" class="bMan" onclick="setWifi(false)" style="padding:7px 12px;background:${!window.playerAutoMarkWifi?'#2E7D32':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${!window.playerAutoMarkWifi?'#fff':'transparent'}">👆 MANUAL / MANUALE</button> <button type="button" class="bWif" onclick="setWifi(true)" style="padding:7px 12px;background:${window.playerAutoMarkWifi?'#0288D1':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${window.playerAutoMarkWifi?'#fff':'transparent'}">${wifiSvg}AUTO Wi-Fi</button><div id="wifi-wait-msg" style="font-size:0.78rem;color:#FFEB3B;margin-top:5px;font-weight:bold;"></div><div style="font-size:0.75rem;color:#FFD54F;margin-top:3px;">🔒 Cards 1–24 reserved for physical cards / Cartelle 1–24 riservate per cartacee (25–72)</div></div>`;
+  const g=document.getElementById('card-grid-container');if(g&&!document.getElementById('wifi-box-1'))g.insertAdjacentHTML('beforebegin',`<div id="wifi-box-1">${html}</div>`);
+  if(!document.getElementById('fix-6cards')){
+    document.head.insertAdjacentHTML('beforeend','<style id="fix-6cards">.player-card .cell{height:22px!important;line-height:22px!important;font-size:0.85rem!important;}#cartelle-container{padding-bottom:35px!important;}#caller-id-input,#caller-id-input-caller,label[for="caller-id-input"],label[for="caller-id-input-caller"]{display:none!important;}</style>');
+    ['caller-id-input','caller-id-input-caller'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='WIFI';if(el.previousElementSibling)el.previousElementSibling.style.display='none';}});
+  }
+};
+window.stopWifiWait=function(){clearInterval(window.wifiWaitTimer);window.wifiWaitTimer=null;const m=document.getElementById('wifi-wait-msg');if(m)m.innerText='';const b=document.querySelector('#screen-player-setup .btn-player');if(b){b.innerText='START';b.disabled=false;}};
+window.startWifiWait=function(autoEnter){
+  clearInterval(window.wifiWaitTimer);
+  const m=document.getElementById('wifi-wait-msg');
+  if(window.callerIp){if(m)m.innerText='✅ Caller connected on Wi-Fi / Presentatore connesso!';if(autoEnter){window.stopWifiWait();window.userRole='player';userRole='player';showScreen('screen-game');initGame();}return;}
+  if(m)m.innerText="⏳ Waiting for Caller's START GAME / In attesa del Presentatore...";
+  if(autoEnter){const b=document.querySelector('#screen-player-setup .btn-player');if(b){b.innerText='⏳ WAITING / ATTESA...';b.disabled=true;}}
+  window.pendingRole=autoEnter?'player_wait':'wifi_probe';
+  getAndroidInterface()?.checkLocalCaller('WIFI');
+  window.wifiWaitTimer=setInterval(()=>{
+    if(window.callerIp){clearInterval(window.wifiWaitTimer);return;}
+    window.pendingRole=autoEnter?'player_wait':'wifi_probe';
+    getAndroidInterface()?.checkLocalCaller('WIFI');
+  },2600);
+};
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src');if(s&&(s.startsWith('smorfia/')||s.startsWith('./smorfia/')||s==='tombola_splash.png'))i.src='../'+s.replace('./','');});
+  window.addWifiBox();
+  const btnC=document.querySelector('#screen-caller-menu .btn-caller');
+  if(btnC)btnC.onclick=function(e){e.preventDefault();getAndroidInterface()?.claimLocalCaller('WIFI');window.userRole='caller';userRole='caller';showScreen('screen-game');initGame();};
+  const btnP=document.querySelector('#screen-player-setup .btn-player');
+  if(btnP)btnP.onclick=function(e){
+    e.preventDefault();
+    if(chosenCardIds.length===0){showAlert("Please choose your cards / Scegli le cartelle!");return;}
+    if(!window.playerAutoMarkWifi){window.stopWifiWait();window.userRole='player';userRole='player';showScreen('screen-game');initGame();return;}
+    window.startWifiWait(true);
+  };
+});
+renderCardGrid=function(){
+  const container=document.getElementById('card-grid-container');if(!container)return;
+  let html="";
+  for(let c=25;c<=72;c++){
+    const isSelected=chosenCardIds.includes(c);
+    const isOccupiedByOther=occupiedCards.includes(c)&&!isSelected;
+    if(isOccupiedByOther)continue;
+    html+=`<div id="card-flag-${c}" class="card-flag ${isSelected?'selected':''}" onclick="toggleCardSelection(${c})">${c}</div>`;
+  }
+  container.innerHTML=html;
+  const info=document.getElementById('cards-count-info');if(info)info.innerText=`Selected / Selezionate: ${chosenCardIds.length}/6`;
+  window.addWifiBox();
+};
+window.startWifiPolling=function(){
+  clearInterval(window.wifiPollTimer);
+  if(userRole!=='player'||!window.playerAutoMarkWifi)return;
+  window.wifiPollTimer=setInterval(()=>{
+    if(!window.callerIp){getAndroidInterface()?.checkLocalCaller('WIFI');return;}
+    getAndroidInterface()?.sendGameRequest(window.callerIp,JSON.stringify({action:'getDrawn',clientId:window.clientId}));
+  },1200);
+};
+window.setWifi=function(a){
+  window.playerAutoMarkWifi=a;
+  document.querySelectorAll('.bWif').forEach(b=>{b.style.background=a?'#0288D1':'#455A64';b.style.borderColor=a?'#fff':'transparent';});
+  document.querySelectorAll('.bMan').forEach(b=>{b.style.background=!a?'#2E7D32':'#455A64';b.style.borderColor=!a?'#fff':'transparent';});
+  if(a){window.startWifiWait(false);chosenCardIds.forEach(id=>window._ccs(id));}
+  else{window.stopWifiWait();clearInterval(window.wifiPollTimer);chosenCardIds.forEach(id=>window._rcs(id));}
+};
+window._ccs=claimCardOnServer;claimCardOnServer=id=>{if(window.playerAutoMarkWifi)window._ccs(id);};
+window._rcs=releaseCardOnServer;releaseCardOnServer=id=>{if(window.playerAutoMarkWifi)window._rcs(id);};
+
+window._olc=window.onLocalCallerChecked;
+window.onLocalCallerChecked=function(isActive,hostIp){
+  if(isActive&&hostIp){
+    window.callerIp=hostIp;
+    const m=document.getElementById('wifi-wait-msg');if(m)m.innerText='✅ Caller connected on Wi-Fi / Presentatore connesso!';
+    if(window.pendingRole==='player_wait'){
+      window.stopWifiWait();
+      window.userRole='player';userRole='player';showScreen('screen-game');initGame();
+      window.pendingRole=null;return;
+    }
+    window.pendingRole=null;return;
+  }
+  if(window.pendingRole==='player_wait'||window.pendingRole==='wifi_probe')return;
+  window._olc(isActive,hostIp);
+};
+window.updateCallerOnlineStats=function(){
+  if(userRole!=='caller')return;
+  let badge=document.getElementById('caller-wifi-stats');
+  if(!badge){
+    const tab=document.getElementById('tabellone')||document.getElementById('live-controls');
+    if(tab)tab.insertAdjacentHTML('beforebegin','<div id="caller-wifi-stats" style="font-size:0.85rem;color:#FFEB3B;background:rgba(0,0,0,0.45);padding:4px 8px;border-radius:6px;font-weight:bold;margin:4px auto;text-align:center;">👥 Online Players / Giocatori: 0 | 🎟️ Cards / Cartelle: 0</div>');
+    badge=document.getElementById('caller-wifi-stats');
+  }
+  try{
+    const raw=getAndroidInterface()?.getOnlineSummary();
+    if(raw&&badge){
+      const s=JSON.parse(raw);
+      badge.innerText=`👥 Online Players / Giocatori: ${s.players} | 🎟️ Cards / Cartelle: ${s.cards}`;
+    }
+  }catch(e){}
+};
+
+window._a=aggiornaUI;aggiornaUI=n=>{window._a(n);const k=String(n).padStart(2,'0');['smorfia-mini','large-smorfia-img'].forEach(id=>{const e=document.getElementById(id);if(e)e.src='../smorfia/'+k+'.png';});if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
+window._n=annullaNumero;annullaNumero=n=>{window._n(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
+window._i=initGame;initGame=()=>{
+  window._i();window.addWifiBox();window.stopWifiWait();clearInterval(window.wifiPollTimer);clearInterval(window.callerStatsTimer);window.lastWifiMarkedNum=0;
+  const oldBadge=document.getElementById('caller-wifi-stats');if(oldBadge)oldBadge.remove();
+  if(userRole==='caller'){
+    getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));
+    window.updateCallerOnlineStats();
+    window.callerStatsTimer=setInterval(window.updateCallerOnlineStats,2000);
+  }else if(userRole==='player'&&window.playerAutoMarkWifi){
+    if(chosenCardIds.length>0)chosenCardIds.forEach(id=>claimCardOnServer(id));
+    window.startWifiPolling();
+  }
+};
+window._r=window.onGameResponse;window.onGameResponse=j=>{
+  window._r(j);
+  try{const res=JSON.parse(j);if(Array.isArray(res.drawn)&&userRole==='player'&&window.playerAutoMarkWifi){const l=res.drawn.map(Number);const ht=document.getElementById('header-title');if(ht)ht.innerText='WI-FI OK ('+l.length+')';document.querySelectorAll('#cartelle-container .cell').forEach(c=>{if(l.includes(+c.innerText))c.classList.add('marked');});if(l.length&&l[l.length-1]!==window.lastWifiMarkedNum){window.lastWifiMarkedNum=l[l.length-1];aggiornaUI(window.lastWifiMarkedNum);}}}catch(e){}
+};
+ 
+ 
 </script>
 </body>
 </html>
+
