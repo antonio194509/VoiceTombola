@@ -1691,19 +1691,22 @@ window._i=initGame;initGame=()=>{
   const oldBadge=document.getElementById('caller-wifi-stats');if(oldBadge)oldBadge.remove();
   if(userRole==='caller'){
     getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));
-    window.updateCallerOnlineStats();
-    window.callerStatsTimer=setInterval(window.updateCallerOnlineStats,2000);
-  }else if(userRole==='player'&&window.playerAutoMarkWifi){
-    if(chosenCardIds.length>0)chosenCardIds.forEach(id=>claimCardOnServer(id));
-    window.startWifiPolling();
+  window.updateCallerOnlineStats=function(){
+  if(userRole!=='caller')return;
+  let badge=document.getElementById('caller-wifi-stats');
+  if(!badge){
+    const tab=document.getElementById('tabellone')||document.getElementById('live-controls');
+    if(tab)tab.insertAdjacentHTML('beforebegin','<div id="caller-wifi-stats" style="font-size:0.85rem;color:#FFEB3B;background:rgba(0,0,0,0.45);padding:4px 8px;border-radius:6px;font-weight:bold;margin:4px auto;text-align:center;">👥 Online Players / Giocatori: 0 | 🎟️ Cards / Cartelle: 0</div>');
+    badge=document.getElementById('caller-wifi-stats');
   }
+  try{
+    const raw=getAndroidInterface()?.getOnlineSummary();
+    if(raw&&badge){
+      const s=JSON.parse(raw);
+      badge.innerText=`👥 Online Players / Giocatori: ${s.players} | 🎟️ Cards / Cartelle: ${s.cards}`;
+    }
+  }catch(e){}
 };
-window._r=window.onGameResponse;window.onGameResponse=j=>{
-  window._r(j);
-  try{const res=JSON.parse(j);if(Array.isArray(res.drawn)&&userRole==='player'&&window.playerAutoMarkWifi){const l=res.drawn.map(Number);const ht=document.getElementById('header-title');if(ht)ht.innerText='WI-FI OK ('+l.length+')';document.querySelectorAll('#cartelle-container .cell').forEach(c=>{if(l.includes(+c.innerText))c.classList.add('marked');});if(l.length&&l[l.length-1]!==window.lastWifiMarkedNum){window.lastWifiMarkedNum=l[l.length-1];aggiornaUI(window.lastWifiMarkedNum);}}}catch(e){}
-};
-
-                
  
 </script>
 </body>
