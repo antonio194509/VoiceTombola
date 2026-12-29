@@ -108,7 +108,18 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 Log.d("WEBVIEW", "Pagina caricata: $url")
             }
+
+            override fun onReceivedError(
+                view: WebView?,
+                request: android.webkit.WebResourceRequest?,
+                error: android.webkit.WebResourceError?
+            ) {
+                if (request?.isForMainFrame == true) {
+                    view?.loadUrl("file:///android_asset/index.html")
+                }
+            }
         }
+
 
         bridge = MainBridge(this, webView)
         webView.addJavascriptInterface(bridge, "Android")

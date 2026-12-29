@@ -24,6 +24,8 @@ class GameServer(private val port: Int = 8889) {
     private val playerSessions = mutableMapOf<String, Int>() // clientId -> playerNumber (1 to 6)
     private val cardOwners = mutableMapOf<Int, String>() // cardId -> clientId
 
+    private val drawnNumbers = mutableSetOf<Int>()
+
     fun start() {
         if (running) return
         running = true
@@ -79,6 +81,13 @@ class GameServer(private val port: Int = 8889) {
             occupiedCards.clear()
             playerSessions.clear()
             cardOwners.clear()
+            drawnNumbers.clear()
+        }
+    }
+    fun setDrawnNumbersDirect(numbers: List<Int>) {
+        synchronized(this) {
+            drawnNumbers.clear()
+            drawnNumbers.addAll(numbers)
         }
     }
 
@@ -142,6 +151,29 @@ class GameServer(private val port: Int = 8889) {
                             responseJson.put("playerNum", playerSessions[clientId]!!)
                         }
                         responseJson.toString()
+                    }
+                }
+
+                "setDrawn" -> {
+                    val numbersArr = json.optJSONArray("numbers") ?: JSONArray()
+                    synchronized(this) {
+                        drawnNumbers.clear()
+                        for (i in 0 until numbersArr.length()) {
+                            drawnNumbers.add(numbersArr.getInt(i))
+                        }
+                        JSONObject()
+                            .put("status", "ok")
+                            .put("drawn", JSONArray(drawnNumbers))
+                            .toString()
+                    }
+                }
+
+                "getDrawn" -> {
+                    synchronized(this) {
+                        JSONObject()
+                            .put("status", "ok")
+                            .put("drawn", JSONArray(drawnNumbers))
+                            .toString()
                     }
                 }
 
