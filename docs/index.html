@@ -2,7 +2,8 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Voice Tombola</title>
     <style>
         * { box-sizing: border-box; }
@@ -427,7 +428,8 @@
 <!-- 1. START SCREEN -->
 <div id="screen-start" class="screen active-screen">
     <h1>TOMBOLA FAMILY</h1>
-    <a href="https://antonio194509.github.io/antonio194509/caffe.html" style="display:block;width:85%;max-width:340px;padding:12px;margin:8px auto 12px auto;background:#0288D1;color:#ffffff;font-weight:bold;font-size:0.9rem;border-radius:10px;text-decoration:none;box-shadow:0 3px 8px rgba(0,0,0,0.4);">
+    <a href="https://antonio194509.github.io/antonio194509/caffe.html"
+       style="display:block;width:85%;max-width:340px;padding:12px;margin:8px auto 12px auto;background:#0288D1;color:#ffffff;font-weight:bold;font-size:0.9rem;border-radius:10px;text-decoration:none;box-shadow:0 3px 8px rgba(0,0,0,0.4);">
         📖 PRIMA DI INIZIARE: LEGGIMI<br><span style="font-size:0.8rem;font-weight:normal;">BEFORE START: README</span>
     </a>
     <button class="btn-main btn-caller" onclick="showScreen('screen-caller-menu')">CALLER</button>
@@ -440,7 +442,8 @@
         numbers automatically. Three languages are available: Italian, English, and Neapolitan,
         including a voice mode. The caller has a bag containing
         the game numbers and draws them. As the number is called out, the app
-        responds with the corresponding *Smorfia* meaning and image, and marks the number on the board. Numbers can also be drawn with a single click. An
+        responds with the corresponding *Smorfia* meaning and image, and marks the number on the
+        board. Numbers can also be drawn with a single click. An
         additional feature allows users to customize the Neapolitan *Smorfia*—
         resetting both the audio and images—enabling anyone to create their own version
         in any language and change the associated images.
@@ -452,9 +455,11 @@
         numeri automaticamente.Sono disponibili tre lingue:italiano, inglese e napoletano,
         anche con modalità vocale.Il presentatore è dotato di un sacchetto contenente
         i numeri della tombola e li estrae. Pronuncia il numero ad alta voce, l'app
-        risponde con la  smorfia , l'immagine  e segna il numero sul tabellone. Può anche estrarre un numero con un click. Una
-        funzionalità aggiuntiva  è la possibilità di modificare lo smorfia napoletana,
-        ripristinabile sia come audio che come  immagini, in modo che chiunque possa creare lo smorfia che desidera in qualunque lingua cambiando anche l'immagine .
+        risponde con la smorfia , l'immagine e segna il numero sul tabellone. Può anche estrarre un
+        numero con un click. Una
+        funzionalità aggiuntiva è la possibilità di modificare lo smorfia napoletana,
+        ripristinabile sia come audio che come immagini, in modo che chiunque possa creare lo
+        smorfia che desidera in qualunque lingua cambiando anche l'immagine .
         Per i numeri a 1 sola cifra è meglio anteporre lo 0 (01,02,...) </h6>
 </div>
 
@@ -463,11 +468,16 @@
     <h2>CALLER MENU</h2>
     <div class="id-container">
         <label class="id-label">CALLER ID</label>
-        <input type="text" id="caller-id-input-caller" maxlength="6" placeholder="CODE" value="1234">
+        <input type="text" id="caller-id-input-caller" maxlength="6" placeholder="CODE"
+               value="1234">
     </div>
     <button class="btn-main btn-caller" onclick="startGame('caller')">START GAME</button>
-    <button class="btn-main" style="background-color: #4CAF50;" onclick="handleEditSmorfiaClick()">EDIT SMORFIA</button>
-    <button class="btn-main" style="background-color: #FFEB3B; color: black;" onclick="restoreSmorfia()">RESTORE SMORFIA</button>
+    <button class="btn-main" style="background-color: #4CAF50;" onclick="handleEditSmorfiaClick()">
+        EDIT SMORFIA
+    </button>
+    <button class="btn-main" style="background-color: #FFEB3B; color: black;"
+            onclick="restoreSmorfia()">RESTORE SMORFIA
+    </button>
     <button class="btn-main btn-secondary" onclick="triggerExit()">BACK</button>
 </div>
 
@@ -476,18 +486,24 @@
     <h2>CHOOSE YOUR CARDS</h2>
     <div class="id-container">
         <label class="id-label">CALLER ID</label>
-        <input type="text" id="caller-id-input" maxlength="6" placeholder="CODE" value="1234" onblur="onPlayerIdEntered()">
+        <input type="text" id="caller-id-input" maxlength="6" placeholder="CODE" value="1234"
+               onblur="onPlayerIdEntered()">
     </div>
 
     <div id="card-grid-container" class="cards-grid-container">
         <!-- Generato via JS: 72 cartelle -->
     </div>
 
-    <p id="cards-count-info" style="font-size: 1.0rem; margin-top: 10px; color: #ffc107; font-weight: bold;">Selected: 0/6</p>
+    <p id="cards-count-info"
+       style="font-size: 1.0rem; margin-top: 10px; color: #ffc107; font-weight: bold;">Selected:
+        0/6</p>
 
     <div class="player-setup-footer">
-        <button class="btn-main btn-player" onclick="startGame('player')" style="width: 45%;">START</button>
-        <button class="btn-main btn-secondary" onclick="triggerExit()" style="width: 45%;">BACK</button>
+        <button class="btn-main btn-player" onclick="startGame('player')" style="width: 45%;">
+            START
+        </button>
+        <button class="btn-main btn-secondary" onclick="triggerExit()" style="width: 45%;">BACK
+        </button>
     </div>
 </div>
 
@@ -507,8 +523,12 @@
 
     <div class="tabellone-container">
         <div id="live-controls" style="padding: 10px; width: 100%; display: none;">
-            <button class="btn-game" style="background:#d32f2f; width:45%;" onclick="getAndroidInterface()?.checkAndStartListening()">🎤 LISTEN NOW</button>
-            <button class="btn-game" style="background:#1976d2; width:45%;" onclick="getAndroidInterface()?.startLiveAutomatica()">🔊 LIVE AUTO</button>
+            <button class="btn-game" style="background:#d32f2f; width:45%;"
+                    onclick="getAndroidInterface()?.checkAndStartListening()">🎤 LISTEN NOW
+            </button>
+            <button class="btn-game" style="background:#1976d2; width:45%;"
+                    onclick="getAndroidInterface()?.startLiveAutomatica()">🔊 LIVE AUTO
+            </button>
         </div>
 
         <table class="tab" id="tabellone"></table>
@@ -525,54 +545,85 @@
     <div class="toolbar" id="game-toolbar">
         <div class="toolbar-row" id="row-extraction">
             <button class="btn-game" id="btn-estrai" onclick="estrai()">🎤 VOICE</button>
-            <select id="select-interval" onchange="if(timerAuto) { stopAuto(); startAuto(); }" style="padding: 3px; border-radius: 5px; font-size: 0.8rem;">
+            <select id="select-interval" onchange="if(timerAuto) { stopAuto(); startAuto(); }"
+                    style="padding: 3px; border-radius: 5px; font-size: 0.8rem;">
                 <option value="5000">5s</option>
                 <option value="7000" selected>7s</option>
                 <option value="10000">10s</option>
                 <option value="15000">15s</option>
             </select>
-            <button class="btn-game" id="btn-auto" style="background:#fbc02d; color:#000;" onclick="toggleAuto()">AUTO: OFF</button>
+            <button class="btn-game" id="btn-auto" style="background:#fbc02d; color:#000;"
+                    onclick="toggleAuto()">AUTO: OFF
+            </button>
         </div>
         <div class="toolbar-row" id="row-languages">
             <button id="lang-it" class="btn-game btn-lang" onclick="setLanguage('it')">ITA</button>
             <button id="lang-en" class="btn-game btn-lang" onclick="setLanguage('en')">ENG</button>
-            <button id="lang-nap" class="btn-game btn-lang" onclick="setLanguage('nap')">NAP</button>
+            <button id="lang-nap" class="btn-game btn-lang" onclick="setLanguage('nap')">NAP
+            </button>
         </div>
     </div>
 </div>
 
 <!-- 5. EDIT SCREEN -->
-<div id="screen-edit" class="screen" style="padding: 10px 5px; flex-direction: column; align-items: center; justify-content: flex-start; overflow-y: auto;">
+<div id="screen-edit" class="screen"
+     style="padding: 10px 5px; flex-direction: column; align-items: center; justify-content: flex-start; overflow-y: auto;">
     <h2 style="margin: 4px 0; color: #ffc107;">MODIFY SMORFIA</h2>
-    <p style="font-size: 0.85rem; color: #ffc107; margin: 2px 0 8px;">CHOOSE NUMBER (1-90, enter 0 to exit):</p>
+    <p style="font-size: 0.85rem; color: #ffc107; margin: 2px 0 8px;">CHOOSE NUMBER (1-90, enter 0
+        to exit):</p>
 
     <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px; width: 95%; max-width: 400px; justify-content: center;">
         <label style="font-weight: bold; color: #fff; font-size: 1rem;">N° SMORFIA:</label>
-        <input type="number" id="inputNumero" min="0" max="90" value="1" oninput="onModNumeroChanged()" style="width: 75px; padding: 6px; font-size: 1.2rem; font-weight: 900; text-align: center; border-radius: 5px; border: 2px solid #ffc107; background: #222; color: #fff;">
+        <input type="number" id="inputNumero" min="0" max="90" value="1"
+               oninput="onModNumeroChanged()"
+               style="width: 75px; padding: 6px; font-size: 1.2rem; font-weight: 900; text-align: center; border-radius: 5px; border: 2px solid #ffc107; background: #222; color: #fff;">
     </div>
 
     <!-- IMAGE PREVIEW & EDIT/RESTORE BUTTONS -->
     <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 8px;">
-        <img id="ivSmorfia" src="smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
+        <img id="ivSmorfia" src="smorfia/01.png"
+             style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;"
+             alt="Smorfia">
         <div style="display: flex; gap: 6px; justify-content: center;">
-            <input type="file" id="inputImageFile" accept="image/png, image/jpeg" style="display: none;" onchange="onModImageSelected(event)">
-            <button class="btn-game" style="background: #ff9800; font-size: 0.8rem; padding: 5px 8px;" onclick="document.getElementById('inputImageFile').click()">🖼️ EDIT IMAGE SMORFIA</button>
-            <button class="btn-game" style="background: #d32f2f; font-size: 0.8rem; padding: 5px 8px;" onclick="resetModImage()">🔄 RESTORE IMAGE</button>
+            <input type="file" id="inputImageFile" accept="image/png, image/jpeg"
+                   style="display: none;" onchange="onModImageSelected(event)">
+            <button class="btn-game"
+                    style="background: #ff9800; font-size: 0.8rem; padding: 5px 8px;"
+                    onclick="document.getElementById('inputImageFile').click()">🖼️ EDIT IMAGE
+                SMORFIA
+            </button>
+            <button class="btn-game"
+                    style="background: #d32f2f; font-size: 0.8rem; padding: 5px 8px;"
+                    onclick="resetModImage()">🔄 RESTORE IMAGE
+            </button>
         </div>
     </div>
 
     <div style="width: 95%; max-width: 400px; margin-bottom: 10px;">
-        <label style="display: block; font-size: 0.8rem; color: #ffc107; margin-bottom: 3px; text-align: left; font-weight: bold;">TXT SMORFIA:</label>
-        <input type="text" id="NomeSmorfia" style="width: 100%; padding: 8px; font-size: 1.05rem; font-weight: bold; border-radius: 5px; border: 2px solid #4a76a8; background: #111; color: #fff; text-transform: uppercase;">
+        <label style="display: block; font-size: 0.8rem; color: #ffc107; margin-bottom: 3px; text-align: left; font-weight: bold;">TXT
+            SMORFIA:</label>
+        <input type="text" id="NomeSmorfia"
+               style="width: 100%; padding: 8px; font-size: 1.05rem; font-weight: bold; border-radius: 5px; border: 2px solid #4a76a8; background: #111; color: #fff; text-transform: uppercase;">
     </div>
 
     <div style="display: flex; justify-content: space-between; align-items: center; width: 95%; max-width: 400px; margin-bottom: 12px; gap: 5px;">
-        <button id="btnMicrofono" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #d32f2f; font-size: 0.85rem;" onclick="toggleModRecord()">🎤 RECORD</button>
-        <button id="btnAscolta" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #1976d2; font-size: 0.85rem;" onclick="playModAudio()">▶️ AUDIO</button>
-        <button id="btnSave" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #2e7d32; font-size: 0.85rem;" onclick="saveModSmorfia()">💾 SAVE</button>
+        <button id="btnMicrofono" class="btn-main"
+                style="width: 32%; padding: 10px 5px; margin: 0; background: #d32f2f; font-size: 0.85rem;"
+                onclick="toggleModRecord()">🎤 RECORD
+        </button>
+        <button id="btnAscolta" class="btn-main"
+                style="width: 32%; padding: 10px 5px; margin: 0; background: #1976d2; font-size: 0.85rem;"
+                onclick="playModAudio()">▶️ AUDIO
+        </button>
+        <button id="btnSave" class="btn-main"
+                style="width: 32%; padding: 10px 5px; margin: 0; background: #2e7d32; font-size: 0.85rem;"
+                onclick="saveModSmorfia()">💾 SAVE
+        </button>
     </div>
 
-    <button class="btn-main btn-secondary" style="width: 80%; max-width: 300px; padding: 10px;" onclick="closeModSmorfia()">BACK (0)</button>
+    <button class="btn-main btn-secondary" style="width: 80%; max-width: 300px; padding: 10px;"
+            onclick="closeModSmorfia()">BACK (0)
+    </button>
 </div>
 
 <!-- LARGE SMORFIA OVERLAY -->
@@ -945,6 +996,7 @@
         updateOccupiedCardsFromWebMap();
     }
 
+
     function updateOccupiedCardsFromWebMap() {
         occupiedCards = [];
         for (let cardId in onlineOccupiedMap) {
@@ -956,6 +1008,7 @@
     }
 
     /* 1) Sostituisci renderCardGrid() */
+
 function renderCardGrid() {
     const container = document.getElementById('card-grid-container');
     if (!container) return;
@@ -989,6 +1042,7 @@ function toggleCardSelection(id) {
         showAlert("Card already selected by another player!");
         return;
     }
+
 
     const index = chosenCardIds.indexOf(nid);
     if (index >= 0) {
@@ -1200,6 +1254,7 @@ function toggleCardSelection(id) {
             createPlayerCards();
         }
        }
+
     function buildTabellone() {
         let html = "";
         for (let r = 0; r < 9; r++) {
@@ -1794,7 +1849,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.injectRetentionBanners();
 });
 
-  
+
 renderCardGrid=function(){
   const container=document.getElementById('card-grid-container');if(!container)return;
   let html="";
