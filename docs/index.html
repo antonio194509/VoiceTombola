@@ -428,8 +428,8 @@
 <div id="screen-start" class="screen active-screen">
     <h1>TOMBOLA FAMILY</h1>
     <a href="https://antonio194509.github.io/antonio194509/caffe.html" style="display:block;width:85%;max-width:340px;padding:12px;margin:8px auto 12px auto;background:#0288D1;color:#ffffff;font-weight:bold;font-size:0.9rem;border-radius:10px;text-decoration:none;box-shadow:0 3px 8px rgba(0,0,0,0.4);">
-  📖 PRIMA DI INIZIARE: LEGGIMI<br><span style="font-size:0.8rem;font-weight:normal;">BEFORE START: README</span>
-   </a>
+        📖 PRIMA DI INIZIARE: LEGGIMI<br><span style="font-size:0.8rem;font-weight:normal;">BEFORE START: README</span>
+    </a>
     <button class="btn-main btn-caller" onclick="showScreen('screen-caller-menu')">CALLER</button>
     <button class="btn-main btn-player" onclick="showScreen('screen-player-setup')">PLAYER</button>
     <img src="tombola_splash.png" class="logo" alt="Tombola">
@@ -553,7 +553,7 @@
 
     <!-- IMAGE PREVIEW & EDIT/RESTORE BUTTONS -->
     <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 8px;">
-        <img id="ivSmorfia" src="../smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
+        <img id="ivSmorfia" src="smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
         <div style="display: flex; gap: 6px; justify-content: center;">
             <input type="file" id="inputImageFile" accept="image/png, image/jpeg" style="display: none;" onchange="onModImageSelected(event)">
             <button class="btn-game" style="background: #ff9800; font-size: 0.8rem; padding: 5px 8px;" onclick="document.getElementById('inputImageFile').click()">🖼️ EDIT IMAGE SMORFIA</button>
@@ -581,10 +581,10 @@
     <div id="large-smorfia-num"></div>
 </div>
 
-<script src="../cartelle.js"></script>
-<script src="../smorfia_it.js"></script>
-<script src="../smorfia_en.js"></script>
-<script src="../smorfia_nap.js"></script>
+<script src="cartelle.js"></script>
+<script src="smorfia_it.js"></script>
+<script src="smorfia_en.js"></script>
+<script src="smorfia_nap.js"></script>
 
 <script>
     let estrazione = [];
@@ -699,7 +699,7 @@
         if (img) {
             const newlySelectedImg = modSelectedImageMap[key];
             const savedCustomImg = localStorage.getItem('custom_img_' + key);
-            img.src = newlySelectedImg || savedCustomImg || ("../smorfia/" + key + ".png");
+            img.src = newlySelectedImg || savedCustomImg || ("smorfia/" + key + ".png");
         }
 
         initSmorfiaBackup();
@@ -738,7 +738,7 @@
         localStorage.removeItem('custom_img_' + key);
 
         const img = document.getElementById('ivSmorfia');
-        if (img) img.src = "../smorfia/" + key + ".png";
+        if (img) img.src = "smorfia/" + key + ".png";
 
         showAlert("Original image PNG restored for n. " + key + "!");
     }
@@ -895,13 +895,13 @@
     let webEventSource = null;
     let onlineOccupiedMap = {};
 
-       
+
     function initWebRealtimeSync() {
         const callerIdInput = document.getElementById('caller-id-input') || document.getElementById('caller-id-input-caller');
         const callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '1234';
         const topic = 'voicetombola_' + (callerId || '1234');
 
-             
+
         if (webEventSource) {
             try { webEventSource.close(); } catch(e){}
             webEventSource = null;
@@ -1431,7 +1431,7 @@ function toggleCardSelection(id) {
 
         const mini = document.getElementById('smorfia-mini');
         if (mini) {
-            mini.src = "../smorfia/" + String(n).padStart(2, '0') + ".png";
+            mini.src = "smorfia/" + String(n).padStart(2, '0') + ".png";
             mini.style.display = 'block';
         }
 
@@ -1462,7 +1462,7 @@ function toggleCardSelection(id) {
         var i = document.getElementById('large-smorfia-img');
         var m = document.getElementById('large-smorfia-num');
         if (o && i && m) {
-            i.src = "./../smorfia/" + String(n).padStart(2, '0') + ".png";
+            i.src = "./smorfia/" + String(n).padStart(2, '0') + ".png";
             m.innerText = n;
             o.style.display = 'flex';
             setTimeout(() => o.style.display = 'none', 3000);
@@ -1587,6 +1587,7 @@ function toggleCardSelection(id) {
             }
         });
     });
+
 window.playerAutoMarkWifi=false;window.lastWifiMarkedNum=0;window.wifiPollTimer=null;window.wifiWaitTimer=null;window.callerStatsTimer=null;
 const PLAY_STORE_URL="https://buymeacoffee.com/antonio194509";
 const COFFEE_URL="https://buymeacoffee.com/antonio194509";
@@ -1637,15 +1638,24 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.addWifiBox();
   window.injectRetentionBanners();
   const btnC=document.querySelector('#screen-caller-menu .btn-caller');
-  if(btnC)btnC.onclick=function(e){e.preventDefault();getAndroidInterface()?.claimLocalCaller('WIFI');window.userRole='caller';userRole='caller';showScreen('screen-game');initGame();};
+  if(btnC)btnC.onclick=function(e){
+    e.preventDefault();
+    try{getAndroidInterface()?.claimLocalCaller('WIFI');}catch(err){}
+    window.userRole='caller';userRole='caller';showScreen('screen-game');initGame();
+  };
   const btnP=document.querySelector('#screen-player-setup .btn-player');
   if(btnP)btnP.onclick=function(e){
     e.preventDefault();
     if(chosenCardIds.length===0){showAlert("Scegli le cartelle! / Please choose your cards!");return;}
-    if(!window.playerAutoMarkWifi){window.stopWifiWait();window.userRole='player';userRole='player';showScreen('screen-game');initGame();return;}
+    if(!window.playerAutoMarkWifi){
+      window.stopWifiWait();
+      window.userRole='player';userRole='player';showScreen('screen-game');initGame();
+      return;
+    }
     window.startWifiWait(true);
   };
 });
+
 renderCardGrid=function(){
   const container=document.getElementById('card-grid-container');if(!container)return;
   let html="";
@@ -1692,15 +1702,29 @@ window.onLocalCallerChecked=function(isActive,hostIp){
   window._olc(isActive,hostIp);
 };
 window.updateCallerOnlineStats = function() {
-  if (userRole !== 'caller') return;
   let badge = document.getElementById('caller-wifi-stats');
+
+  // 1. Verifica che il ruolo sia 'caller' (anche se scritto 'CALLER')
+  const isCaller = (typeof userRole !== 'undefined' && String(userRole).toLowerCase() === 'caller');
+
+  // 2. Se NON è il caller, nasconde il badge (se esiste) ed esce
+  if (!isCaller) {
+    if (badge) badge.style.display = 'none';
+    return;
+  }
+
+  // 3. Se È il caller, lo crea se non esiste ancora
   if (!badge) {
     const tab = document.getElementById('tabellone') || document.getElementById('live-controls');
     if (tab) {
-      tab.insertAdjacentHTML('beforebegin', '<div id="caller-wifi-stats">👥 Giocatori / Players: 0 | 🎟️ Cartelle / Cards: 0 📲 INVITA / INVITE</div>');
+      tab.insertAdjacentHTML('beforebegin', '<div id="caller-wifi-stats" style="margin:6px 0;font-weight:bold;">👥 Giocatori / Players: 0 | 🎟️ Cartelle / Cards: 0 <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button></div>');
     }
     badge = document.getElementById('caller-wifi-stats');
   }
+
+  // Assicura che sia visibile quando sei Caller
+  if (badge) badge.style.display = 'block';
+
   try {
     const raw = getAndroidInterface()?.getOnlineSummary();
     if (raw && badge) {
@@ -1709,6 +1733,7 @@ window.updateCallerOnlineStats = function() {
     }
   } catch (e) {}
 };
+
 window._a=aggiornaUI;aggiornaUI=n=>{window._a(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
 window._n=annullaNumero;annullaNumero=n=>{window._n(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
 window._i=initGame;initGame=()=>{
