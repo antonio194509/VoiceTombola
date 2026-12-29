@@ -1601,24 +1601,28 @@ window.openCoffeeSupport=function(){
   window.open(COFFEE_URL,"_blank");
 };
 
-window.injectRetentionBanners=function(){
-  const home=document.getElementById('screen-home')||document.querySelector('.screen.active');
-  if(home&&!document.getElementById('holiday-coffee-banner')){
-    home.insertAdjacentHTML('beforeend',`<div id="holiday-coffee-banner" style="margin:12px auto;padding:10px 12px;max-width:360px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,213,79,0.5);border-radius:10px;text-align:center;color:#fff;font-size:0.8rem;line-height:1.35;">
-      <div style="color:#FFEB3B;font-weight:bold;margin-bottom:5px;">🎉 Tienila fino all'Epifania (6 Gennaio) per Capodanno e Befana!<br><span style="font-weight:normal;color:#FFF9C4;">Keep it until Epiphany (Jan 6) for New Year &amp; Befana!</span></div>
-      <div style="margin:6px 0;"><button type="button" onclick="shareTombolaApp()" style="padding:6px 12px;background:#25D366;color:#fff;font-weight:bold;border:none;border-radius:8px;cursor:pointer;font-size:0.78rem;">📲 INVITA AMICI / INVITE FRIENDS</button></div>
-      <div onclick="openCoffeeSupport()" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.2);cursor:pointer;color:#FFD54F;">☕ Ti piace <b>Smorfia Tombola Vocale</b>? Offri allo staff degli sviluppatori uno (o più) caffè!<br><span style="font-size:0.74rem;color:#FFE082;">Enjoying <b>Smorfia Tombola Vocale</b>? Buy the developer staff one (or more) coffees!</span></div>
-    </div>`);
+window.injectRetentionBanners = function() {
+  const home = document.getElementById('screen-home') || document.querySelector('.screen.active');
+  if (home && !document.getElementById('holiday-coffee-banner')) {
+    home.insertAdjacentHTML('beforeend',
+      '<div id="holiday-coffee-banner" style="margin:12px auto;padding:10px 12px;max-width:360px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,213,79,0.5);border-radius:10px;text-align:center;color:#fff;font-size:0.8rem;line-height:1.35;">' +
+        '<div style="color:#FFEB3B;font-weight:bold;margin-bottom:5px;">🎉 Tienila fino all\'Epifania (6 Gennaio) per Capodanno e Befana!<br><span style="font-weight:normal;color:#FFF9C4;">Keep it until Epiphany (Jan 6) for New Year &amp; Befana!</span></div>' +
+        '<div onclick="openCoffeeSupport()" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.2);cursor:pointer;color:#FFD54F;">☕ Ti piace <b>Smorfia Tombola Vocale</b>? Offri allo staff degli sviluppatori uno (o più) caffè!<br><span style="font-size:0.74rem;color:#FFE082;">Enjoying <b>Smorfia Tombola Vocale</b>? Buy the developer staff one (or more) coffees!</span></div>' +
+      '</div>'
+    );
   }
 };
+
+
 window.addWifiBox=function(){
-  const html=`<div style="margin:6px auto;text-align:center"><button type="button" class="bMan" onclick="setWifi(false)" style="padding:7px 10px;background:${!window.playerAutoMarkWifi?'#2E7D32':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${!window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">👆 MANUALE / MANUAL</button> <button type="button" class="bWif" onclick="setWifi(true)" style="padding:7px 10px;background:${window.playerAutoMarkWifi?'#0288D1':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">${wifiSvg}AUTO Wi-Fi</button> <button type="button" onclick="shareTombolaApp()" style="padding:7px 10px;background:#25D366;color:#fff;font-weight:bold;border-radius:8px;border:none;font-size:0.78rem;">📲 INVITA / INVITE</button><div id="wifi-wait-msg" style="font-size:0.78rem;color:#FFEB3B;margin-top:5px;font-weight:bold;"></div><div style="font-size:0.74rem;color:#FFD54F;margin-top:3px;">🔒 Cartelle 1–24 riservate per cartacee / Cards 1–24 reserved for physical (25–72)</div></div>`;
+  const html=`<div style="margin:6px auto;text-align:center"><button type="button" class="bMan" onclick="setWifi(false)" style="padding:7px 10px;background:${!window.playerAutoMarkWifi?'#2E7D32':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${!window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">👆 MANUALE / MANUAL</button> <button type="button" class="bWif" onclick="setWifi(true)" style="padding:7px 10px;background:${window.playerAutoMarkWifi?'#0288D1':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">${wifiSvg}AUTO Wi-Fi</button><div id="wifi-wait-msg" style="font-size:0.78rem;color:#FFEB3B;margin-top:5px;font-weight:bold;"></div><div style="font-size:0.74rem;color:#FFD54F;margin-top:3px;">🔒 Cartelle 1–24 riservate per cartacee / Cards 1–24 reserved for physical (25–72)</div></div>`;
   const g=document.getElementById('card-grid-container');if(g&&!document.getElementById('wifi-box-1'))g.insertAdjacentHTML('beforebegin',`<div id="wifi-box-1">${html}</div>`);
   if(!document.getElementById('fix-6cards')){
     document.head.insertAdjacentHTML('beforeend','<style id="fix-6cards">.player-card .cell{height:22px!important;line-height:22px!important;font-size:0.85rem!important;}#cartelle-container{padding-bottom:35px!important;}#caller-id-input,#caller-id-input-caller,label[for="caller-id-input"],label[for="caller-id-input-caller"]{display:none!important;}</style>');
     ['caller-id-input','caller-id-input-caller'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='WIFI';if(el.previousElementSibling)el.previousElementSibling.style.display='none';}});
   }
 };
+
 window.stopWifiWait=function(){clearInterval(window.wifiWaitTimer);window.wifiWaitTimer=null;const m=document.getElementById('wifi-wait-msg');if(m)m.innerText='';const b=document.querySelector('#screen-player-setup .btn-player');if(b){b.innerText='START';b.disabled=false;}};
 window.startWifiWait=function(autoEnter){
   clearInterval(window.wifiWaitTimer);
@@ -1757,4 +1761,5 @@ try{const res=JSON.parse(j);if(Array.isArray(res.drawn)&&userRole==='player'&&wi
 </script>
 </body>
 </html>
+
 
