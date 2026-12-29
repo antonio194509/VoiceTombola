@@ -1650,26 +1650,40 @@ window.startWifiWait=function(autoEnter){
 };
 document.addEventListener('DOMContentLoaded',()=>{
   window.addWifiBox();
-  window.injectRetentionBanners();
-  const btnC=document.querySelector('#screen-caller-menu .btn-caller');
-  if(btnC)btnC.onclick=function(e){
-    e.preventDefault();
-    try{getAndroidInterface()?.claimLocalCaller('WIFI');}catch(err){}
-    window.userRole='caller';userRole='caller';showScreen('screen-game');initGame();
-  };
-  const btnP=document.querySelector('#screen-player-setup .btn-player');
-  if(btnP)btnP.onclick=function(e){
-    e.preventDefault();
-    if(chosenCardIds.length===0){showAlert("Scegli le cartelle! / Please choose your cards!");return;}
-    if(!window.playerAutoMarkWifi){
-      window.stopWifiWait();
-      window.userRole='player';userRole='player';showScreen('screen-game');initGame();
-      return;
-    }
-    window.startWifiWait(true);
-  };
-});
+ window.injectRetentionBanners = function() {
+  if (document.getElementById('holiday-coffee-banner')) return;
 
+  // Cerca il contenitore dei pulsanti CALLER / PLAYER nella schermata iniziale
+  let target = document.getElementById('screen-home') || document.querySelector('.screen.active');
+  
+  if (!target) {
+    const btns = Array.from(document.querySelectorAll('button'));
+    const roleBtn = btns.find(b => /CALLER|PLAYER/i.test(b.textContent));
+    if (roleBtn) target = roleBtn.parentElement;
+  }
+
+  // Se la pagina non ha ancora renderizzato i pulsanti, riprova tra 300ms
+  if (!target) {
+    setTimeout(window.injectRetentionBanners, 300);
+    return;
+  }
+
+  const bannerHtml =
+    '<div id="holiday-coffee-banner" style="margin:14px auto;padding:10px 12px;max-width:360px;background:rgba(0,0,0,0.55);border:1px solid rgba(255,213,79,0.6);border-radius:10px;text-align:center;color:#fff;font-size:0.82rem;line-height:1.4;position:relative;z-index:10;">' +
+      '<div style="color:#FFEB3B;font-weight:bold;margin-bottom:6px;">🎉 Tienila fino all\'Epifania (6 Gennaio) per Capodanno e Befana!<br><span style="font-weight:normal;color:#FFF9C4;">Keep it until Epiphany (Jan 6) for New Year &amp; Befana!</span></div>' +
+      '<div onclick="openCoffeeSupport()" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.25);cursor:pointer;color:#FFD54F;">☕ Ti piace <b>Smorfia Tombola Vocale</b>? Offri allo staff degli sviluppatori uno (o più) caffè!<br><span style="font-size:0.75rem;color:#FFE082;">Enjoying <b>Smorfia Tombola Vocale</b>? Buy the developer staff one (or more) coffees!</span></div>' +
+    '</div>';
+
+  target.insertAdjacentHTML('afterend', bannerHtml);
+};
+
+// Esegue automaticamente appena il DOM è pronto
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', window.injectRetentionBanners);
+} else {
+  window.injectRetentionBanners();
+}
+ 
 renderCardGrid=function(){
   const container=document.getElementById('card-grid-container');if(!container)return;
   let html="";
