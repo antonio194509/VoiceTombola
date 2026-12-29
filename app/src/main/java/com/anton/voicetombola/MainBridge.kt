@@ -42,33 +42,33 @@ class MainBridge(private val context: Context, private val webView: WebView) : T
 
     @JavascriptInterface
     fun checkLocalCaller(codeOrIp: String) {
-        if (codeOrIp.contains(".")) {
-            thread {
-                var success = false
-                try {
-                    val socket = Socket()
-                    socket.connect(java.net.InetSocketAddress(codeOrIp, 8889), 1500)
-                    socket.close()
-                    success = true
-                } catch (ignored: Exception) {
-                    success = false
+        thread {
+            var foundIp: String? = null
+            try {
+                val socket = java.net.DatagramSocket(null)
+                socket.reuseAddress = true
+                socket.bind(java.net.InetSocketAddress(8888))
+                socket.soTimeout = 2500
+                val buf = ByteArray(128)
+                val packet = java.net.DatagramPacket(buf, buf.size)
+                socket.receive(packet)
+                val msg = String(packet.data, 0, packet.length)
+                if (msg == "VOICETOMBOLA_CALLER_READY") {
+                    foundIp = packet.address.hostAddress
                 }
-                webView.post {
-                    val ipArg = if (success) codeOrIp else ""
-                    webView.loadUrl("javascript:onLocalCallerChecked($success, '$ipArg')")
-                }
+                socket.close()
+            } catch (ignored: Exception) {
             }
-            return
-        }
 
-        nsdHelper.isCallerActive(codeOrIp) { hostIp ->
+            val success = foundIp != null
+            val ipArg = foundIp ?: ""
             webView.post {
-                val isActive = hostIp != null
-                val ipArg = hostIp ?: ""
-                webView.loadUrl("javascript:onLocalCallerChecked($isActive, '$ipArg')")
+                webView.loadUrl("javascript:onLocalCallerChecked($success, '$ipArg')")
             }
         }
     }
+
+
 
     @JavascriptInterface
     fun claimLocalCaller(code: String) {
