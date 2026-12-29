@@ -599,28 +599,27 @@
     function getAndroidInterface() { return window.Android || window.android || null; }
 
     function triggerExit() {
-        const android = getAndroidInterface();
-        if (userRole === 'caller') {
-            if (window.callerIp) {
-                const req = JSON.stringify({ action: "resetGame" });
-                android?.sendGameRequest(window.callerIp, req);
-            }
-            android?.releaseLocalCaller?.();
-        } else if (userRole === 'player' && window.callerIp) {
-            chosenCardIds.forEach(cardId => {
-                const req = JSON.stringify({ action: "releaseCard", cardId: cardId });
-                android?.sendGameRequest(window.callerIp, req);
-            });
+    const android = getAndroidInterface();
+    if (userRole === 'caller') {
+        if (window.callerIp) {
+            const req = JSON.stringify({ action: "resetGame" });
+            android?.sendGameRequest(window.callerIp, req);
         }
+        android?.releaseLocalCaller?.();
+    } else if (userRole === 'player' && window.callerIp) {
+        chosenCardIds.forEach(cardId => {
+            const req = JSON.stringify({ action: "releaseCard", cardId: cardId });
+            android?.sendGameRequest(window.callerIp, req);
+        });
     }
-        if (android && typeof android.showAdAndReload === 'function') {
-            android.showAdAndReload();
-        } else {
-            location.reload();
-        }
+    if (android && typeof android.showAdAndReload === 'function') {
+        android.showAdAndReload();
+    } else {
+        location.reload();
     }
+}
 
-    function showAlert(msg) {
+      function showAlert(msg) {
         alert(msg);
     }
 
