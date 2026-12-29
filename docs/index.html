@@ -1691,21 +1691,23 @@ window.onLocalCallerChecked=function(isActive,hostIp){
   if(window.pendingRole==='player_wait'||window.pendingRole==='wifi_probe')return;
   window._olc(isActive,hostIp);
 };
-window.updateCallerOnlineStats=function(){
-  if(userRole!=='caller')return;
-  let badge=document.getElementById('caller-wifi-stats');
-  if(!badge){
-    const tab=document.getElementById('tabellone')||document.getElementById('live-controls');
-if(tab)tab.insertAdjacentHTML('beforebegin','👥 Giocatori / Players: 0 | 🎟️ Cartelle / Cards: 0 📲 INVITA / INVITE');
-badge=document.getElementById('caller-wifi-stats');
-}
-try{
-const raw=getAndroidInterface()?.getOnlineSummary();
-if(raw&&badge){
-const s=JSON.parse(raw);
-badge.innerHTML=👥 Giocatori / Players: ${s.players} | 🎟️ Cartelle / Cards: ${s.cards} <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button>;
-}
-}catch(e){}
+window.updateCallerOnlineStats = function() {
+  if (userRole !== 'caller') return;
+  let badge = document.getElementById('caller-wifi-stats');
+  if (!badge) {
+    const tab = document.getElementById('tabellone') || document.getElementById('live-controls');
+    if (tab) {
+      tab.insertAdjacentHTML('beforebegin', '<div id="caller-wifi-stats">👥 Giocatori / Players: 0 | 🎟️ Cartelle / Cards: 0 📲 INVITA / INVITE</div>');
+    }
+    badge = document.getElementById('caller-wifi-stats');
+  }
+  try {
+    const raw = getAndroidInterface()?.getOnlineSummary();
+    if (raw && badge) {
+      const s = JSON.parse(raw);
+      badge.innerHTML = '👥 Giocatori / Players: ' + s.players + ' | 🎟️ Cartelle / Cards: ' + s.cards + ' <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button>';
+    }
+  } catch (e) {}
 };
 window._a=aggiornaUI;aggiornaUI=n=>{window._a(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
 window._n=annullaNumero;annullaNumero=n=>{window._n(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
