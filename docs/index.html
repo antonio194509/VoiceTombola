@@ -1781,7 +1781,6 @@ window._r(j);
 try{const res=JSON.parse(j);if(Array.isArray(res.drawn)&&userRole==='player'&&window.playerAutoMarkWifi){const l=res.drawn.map(Number);const ht=document.getElementById('header-title');if(ht)ht.innerText='WI-FI OK ('+l.length+')';document.querySelectorAll('#cartelle-container .cell').forEach(c=>{if(l.includes(+c.innerText))c.classList.add('marked');});if(l.length&&l[l.length-1]!==window.lastWifiMarkedNum){window.lastWifiMarkedNum=l[l.length-1];aggiornaUI(window.lastWifiMarkedNum);}}}catch(e){}
 };
 
-
 </script>
 </body>
 </html>
