@@ -1739,26 +1739,37 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.injectRetentionBanners = function() {
-  const home = document.getElementById('screen-home') || document.querySelector('.screen.active');
-  if (home && !document.getElementById('holiday-coffee-banner')) {
-    const oggi = new Date();
-    const mese = oggi.getMonth(); // 11 = Dicembre, 0 = Gennaio
-    const giorno = oggi.getDate();
-    const periodoFeste = (mese === 11 && giorno >= 20) || (mese === 0 && giorno <= 6);
+  const old = document.getElementById('holiday-coffee-banner');
+  if (old) old.remove();
 
-    const rigaFeste = periodoFeste
-      ? '<div style="color:#FFEB3B;font-weight:bold;margin-bottom:5px;">🎉 Tienila fino all\'Epifania (6 Gennaio) per Capodanno e Befana!<br><span style="font-weight:normal;color:#FFF9C4;">Keep it until Epiphany (Jan 6) for New Year &amp; Befana!</span></div>'
-      : '';
+  // Trova SOLO l'elemento specifico che contiene il testo del README (escludendo i contenitori grandi della pagina)
+  const readmeText = Array.from(document.querySelectorAll('h6, p, div')).find(el =>
+    el.textContent &&
+    el.textContent.includes('The app opens by asking you to choose') &&
+    !el.querySelector('button') // Esclude i contenitori esterni che contengono anche i pulsanti CALLER/PLAYER
+  );
 
-    const stileSeparatore = periodoFeste ? 'margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.2);' : '';
+  if (!readmeText) return;
 
-    home.insertAdjacentHTML('beforeend',
-      '<div id="holiday-coffee-banner" style="margin:12px auto;padding:10px 12px;max-width:360px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,213,79,0.5);border-radius:10px;text-align:center;color:#fff;font-size:0.8rem;line-height:1.35;">' +
-        rigaFeste +
-        '<div onclick="openCoffeeSupport()" style="' + stileSeparatore + 'cursor:pointer;color:#FFD54F;">☕ Ti piace <b>Smorfia Tombola Vocale</b>? Offri allo staff degli sviluppatori uno (o più) caffè!<br><span style="font-size:0.74rem;color:#FFE082;">Enjoying <b>Smorfia Tombola Vocale</b>? Buy the developer staff one (or more) coffees!</span></div>' +
-      '</div>'
-    );
-  }
+  const oggi = new Date();
+  const mese = oggi.getMonth(); // 11 = Dicembre, 0 = Gennaio
+  const giorno = oggi.getDate();
+  const finoEpifania = (mese === 11 && giorno >= 20) || (mese === 0 && giorno <= 6);
+
+  const rigaFeste = finoEpifania
+    ? '<div style="color:#FFEB3B;font-weight:bold;margin-bottom:6px;">🎉 Tienila fino all\'Epifania (6 Gennaio) per Capodanno e Befana!<br><span style="font-weight:normal;color:#FFF9C4;">Keep it until Epiphany (Jan 6) for New Year &amp; Befana!</span></div>'
+    : '';
+
+  const stileSep = finoEpifania ? 'margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.25);' : '';
+
+  const bannerHtml =
+    '<div id="holiday-coffee-banner" style="margin:6px auto 10px auto;padding:10px 12px;max-width:340px;background:rgba(0,0,0,0.6);border:1px solid rgba(255,213,79,0.6);border-radius:10px;text-align:center;color:#fff;font-size:0.8rem;line-height:1.35;">' +
+      rigaFeste +
+      '<div onclick="openCoffeeSupport()" style="' + stileSep + 'cursor:pointer;color:#FFD54F;">☕ Ti piace <b>Smorfia Tombola Vocale</b>? Offri allo staff degli sviluppatori uno (o più) caffè!<br><span style="font-size:0.74rem;color:#FFE082;">Enjoying <b>Smorfia Tombola Vocale</b>? Buy the developer staff one (or more) coffees!</span></div>' +
+    '</div>';
+
+  // Lo inserisce subito prima del testo delle istruzioni (quindi appare SOLO quando apri LEGGIMI)
+  readmeText.insertAdjacentHTML('beforebegin', bannerHtml);
 };
 
 window.addWifiBox=function(){
