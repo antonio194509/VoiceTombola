@@ -1704,7 +1704,7 @@ try{
 const raw=getAndroidInterface()?.getOnlineSummary();
 if(raw&&badge){
 const s=JSON.parse(raw);
-badge.innerHTML=👥 Giocatori / Players: ${s.players} | 🎟️ Cartelle / Cards: ${s.cards} <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button>;
+badge.innerHTML = '👥 Giocatori / Players: ' + s.players + ' | 🎟️ Cartelle / Cards: ' + s.cards + ' <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button>';
 }
 }catch(e){}
 };
