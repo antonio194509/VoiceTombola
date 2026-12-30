@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Voice Tombola</title>
     <style>
         * { box-sizing: border-box; }
@@ -148,7 +149,7 @@
 
         #cartelle-container { display: flex; flex-direction: column; flex: 1; gap: 1px; overflow: hidden; }
         .player-card { display: flex; flex: 1; background: #222; border-bottom: 1px solid #444; width: 100%; align-items: stretch; }
-        .card-side-num { width: 28px; background: #ffc107; color: #000; font-weight: 900; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; writing-mode: vertical-lr; }
+        .card-side-num { width: 28px; background: #ffc107; color: #000; font-weight: 900; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; writing-mode: vertical-lr; }
         .card-grid { flex: 1; display: grid; grid-template-columns: repeat(9, 1fr); }
         .cell { background: #000; border: 0.5px solid #222; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 900; color: #fff; cursor: pointer; }
         .cell.marked { background: #ffc107 !important; color: #000 !important; font-weight: 900 !important; font-size: 1.25rem; border-radius: 2px; }
@@ -427,6 +428,10 @@
 <!-- 1. START SCREEN -->
 <div id="screen-start" class="screen active-screen">
     <h1>TOMBOLA FAMILY</h1>
+    <a href="https://antonio194509.github.io/antonio194509/caffe.html"
+       style="display:block;width:85%;max-width:340px;padding:12px;margin:8px auto 12px auto;background:#0288D1;color:#ffffff;font-weight:bold;font-size:0.9rem;border-radius:10px;text-decoration:none;box-shadow:0 3px 8px rgba(0,0,0,0.4);">
+        📖 PRIMA DI INIZIARE: LEGGIMI<br><span style="font-size:0.8rem;font-weight:normal;">BEFORE START: README</span>
+    </a>
     <button class="btn-main btn-caller" onclick="showScreen('screen-caller-menu')">CALLER</button>
     <button class="btn-main btn-player" onclick="showScreen('screen-player-setup')">PLAYER</button>
     <img src="tombola_splash.png" class="logo" alt="Tombola">
@@ -437,7 +442,8 @@
         numbers automatically. Three languages are available: Italian, English, and Neapolitan,
         including a voice mode. The caller has a bag containing
         the game numbers and draws them. As the number is called out, the app
-        responds with the corresponding *Smorfia* meaning and image, and marks the number on the board. Numbers can also be drawn with a single click. An
+        responds with the corresponding *Smorfia* meaning and image, and marks the number on the
+        board. Numbers can also be drawn with a single click. An
         additional feature allows users to customize the Neapolitan *Smorfia*—
         resetting both the audio and images—enabling anyone to create their own version
         in any language and change the associated images.
@@ -449,9 +455,11 @@
         numeri automaticamente.Sono disponibili tre lingue:italiano, inglese e napoletano,
         anche con modalità vocale.Il presentatore è dotato di un sacchetto contenente
         i numeri della tombola e li estrae. Pronuncia il numero ad alta voce, l'app
-        risponde con la  smorfia , l'immagine  e segna il numero sul tabellone. Può anche estrarre un numero con un click. Una
-        funzionalità aggiuntiva  è la possibilità di modificare lo smorfia napoletana,
-        ripristinabile sia come audio che come  immagini, in modo che chiunque possa creare lo smorfia che desidera in qualunque lingua cambiando anche l'immagine .
+        risponde con la smorfia , l'immagine e segna il numero sul tabellone. Può anche estrarre un
+        numero con un click. Una
+        funzionalità aggiuntiva è la possibilità di modificare lo smorfia napoletana,
+        ripristinabile sia come audio che come immagini, in modo che chiunque possa creare lo
+        smorfia che desidera in qualunque lingua cambiando anche l'immagine .
         Per i numeri a 1 sola cifra è meglio anteporre lo 0 (01,02,...) </h6>
 </div>
 
@@ -460,11 +468,16 @@
     <h2>CALLER MENU</h2>
     <div class="id-container">
         <label class="id-label">CALLER ID</label>
-        <input type="text" id="caller-id-input-caller" maxlength="6" placeholder="CODE" value="1234">
+        <input type="text" id="caller-id-input-caller" maxlength="6" placeholder="CODE"
+               value="1234">
     </div>
     <button class="btn-main btn-caller" onclick="startGame('caller')">START GAME</button>
-    <button class="btn-main" style="background-color: #4CAF50;" onclick="handleEditSmorfiaClick()">EDIT SMORFIA</button>
-    <button class="btn-main" style="background-color: #FFEB3B; color: black;" onclick="restoreSmorfia()">RESTORE SMORFIA</button>
+    <button class="btn-main" style="background-color: #4CAF50;" onclick="handleEditSmorfiaClick()">
+        EDIT SMORFIA
+    </button>
+    <button class="btn-main" style="background-color: #FFEB3B; color: black;"
+            onclick="restoreSmorfia()">RESTORE SMORFIA
+    </button>
     <button class="btn-main btn-secondary" onclick="triggerExit()">BACK</button>
 </div>
 
@@ -473,18 +486,24 @@
     <h2>CHOOSE YOUR CARDS</h2>
     <div class="id-container">
         <label class="id-label">CALLER ID</label>
-        <input type="text" id="caller-id-input" maxlength="6" placeholder="CODE" value="1234" onblur="onPlayerIdEntered()">
+        <input type="text" id="caller-id-input" maxlength="6" placeholder="CODE" value="1234"
+               onblur="onPlayerIdEntered()">
     </div>
 
     <div id="card-grid-container" class="cards-grid-container">
         <!-- Generato via JS: 72 cartelle -->
     </div>
 
-    <p id="cards-count-info" style="font-size: 1.0rem; margin-top: 10px; color: #ffc107; font-weight: bold;">Selected: 0/6</p>
+    <p id="cards-count-info"
+       style="font-size: 1.0rem; margin-top: 10px; color: #ffc107; font-weight: bold;">Selected:
+        0/6</p>
 
     <div class="player-setup-footer">
-        <button class="btn-main btn-player" onclick="startGame('player')" style="width: 45%;">START</button>
-        <button class="btn-main btn-secondary" onclick="triggerExit()" style="width: 45%;">BACK</button>
+        <button class="btn-main btn-player" onclick="startGame('player')" style="width: 45%;">
+            START
+        </button>
+        <button class="btn-main btn-secondary" onclick="triggerExit()" style="width: 45%;">BACK
+        </button>
     </div>
 </div>
 
@@ -504,8 +523,12 @@
 
     <div class="tabellone-container">
         <div id="live-controls" style="padding: 10px; width: 100%; display: none;">
-            <button class="btn-game" style="background:#d32f2f; width:45%;" onclick="getAndroidInterface()?.checkAndStartListening()">🎤 LISTEN NOW</button>
-            <button class="btn-game" style="background:#1976d2; width:45%;" onclick="getAndroidInterface()?.startLiveAutomatica()">🔊 LIVE AUTO</button>
+            <button class="btn-game" style="background:#d32f2f; width:45%;"
+                    onclick="getAndroidInterface()?.checkAndStartListening()">🎤 LISTEN NOW
+            </button>
+            <button class="btn-game" style="background:#1976d2; width:45%;"
+                    onclick="getAndroidInterface()?.startLiveAutomatica()">🔊 LIVE AUTO
+            </button>
         </div>
 
         <table class="tab" id="tabellone"></table>
@@ -522,54 +545,85 @@
     <div class="toolbar" id="game-toolbar">
         <div class="toolbar-row" id="row-extraction">
             <button class="btn-game" id="btn-estrai" onclick="estrai()">🎤 VOICE</button>
-            <select id="select-interval" onchange="if(timerAuto) { stopAuto(); startAuto(); }" style="padding: 3px; border-radius: 5px; font-size: 0.8rem;">
+            <select id="select-interval" onchange="if(timerAuto) { stopAuto(); startAuto(); }"
+                    style="padding: 3px; border-radius: 5px; font-size: 0.8rem;">
                 <option value="5000">5s</option>
                 <option value="7000" selected>7s</option>
                 <option value="10000">10s</option>
                 <option value="15000">15s</option>
             </select>
-            <button class="btn-game" id="btn-auto" style="background:#fbc02d; color:#000;" onclick="toggleAuto()">AUTO: OFF</button>
+            <button class="btn-game" id="btn-auto" style="background:#fbc02d; color:#000;"
+                    onclick="toggleAuto()">AUTO: OFF
+            </button>
         </div>
         <div class="toolbar-row" id="row-languages">
             <button id="lang-it" class="btn-game btn-lang" onclick="setLanguage('it')">ITA</button>
             <button id="lang-en" class="btn-game btn-lang" onclick="setLanguage('en')">ENG</button>
-            <button id="lang-nap" class="btn-game btn-lang" onclick="setLanguage('nap')">NAP</button>
+            <button id="lang-nap" class="btn-game btn-lang" onclick="setLanguage('nap')">NAP
+            </button>
         </div>
     </div>
 </div>
 
 <!-- 5. EDIT SCREEN -->
-<div id="screen-edit" class="screen" style="padding: 10px 5px; flex-direction: column; align-items: center; justify-content: flex-start; overflow-y: auto;">
+<div id="screen-edit" class="screen"
+     style="padding: 10px 5px; flex-direction: column; align-items: center; justify-content: flex-start; overflow-y: auto;">
     <h2 style="margin: 4px 0; color: #ffc107;">MODIFY SMORFIA</h2>
-    <p style="font-size: 0.85rem; color: #ffc107; margin: 2px 0 8px;">CHOOSE NUMBER (1-90, enter 0 to exit):</p>
+    <p style="font-size: 0.85rem; color: #ffc107; margin: 2px 0 8px;">CHOOSE NUMBER (1-90, enter 0
+        to exit):</p>
 
     <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px; width: 95%; max-width: 400px; justify-content: center;">
         <label style="font-weight: bold; color: #fff; font-size: 1rem;">N° SMORFIA:</label>
-        <input type="number" id="inputNumero" min="0" max="90" value="1" oninput="onModNumeroChanged()" style="width: 75px; padding: 6px; font-size: 1.2rem; font-weight: 900; text-align: center; border-radius: 5px; border: 2px solid #ffc107; background: #222; color: #fff;">
+        <input type="number" id="inputNumero" min="0" max="90" value="1"
+               oninput="onModNumeroChanged()"
+               style="width: 75px; padding: 6px; font-size: 1.2rem; font-weight: 900; text-align: center; border-radius: 5px; border: 2px solid #ffc107; background: #222; color: #fff;">
     </div>
 
     <!-- IMAGE PREVIEW & EDIT/RESTORE BUTTONS -->
     <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 8px;">
-        <img id="ivSmorfia" src="smorfia/01.png" style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;" alt="Smorfia">
+        <img id="ivSmorfia" src="smorfia/01.png"
+             style="width: 120px; height: 120px; object-fit: contain; border: 2px solid #555; border-radius: 10px; background: #111;"
+             alt="Smorfia">
         <div style="display: flex; gap: 6px; justify-content: center;">
-            <input type="file" id="inputImageFile" accept="image/png, image/jpeg" style="display: none;" onchange="onModImageSelected(event)">
-            <button class="btn-game" style="background: #ff9800; font-size: 0.8rem; padding: 5px 8px;" onclick="document.getElementById('inputImageFile').click()">🖼️ EDIT IMAGE PNG</button>
-            <button class="btn-game" style="background: #d32f2f; font-size: 0.8rem; padding: 5px 8px;" onclick="resetModImage()">🔄 RESTORE IMAGE</button>
+            <input type="file" id="inputImageFile" accept="image/png, image/jpeg"
+                   style="display: none;" onchange="onModImageSelected(event)">
+            <button class="btn-game"
+                    style="background: #ff9800; font-size: 0.8rem; padding: 5px 8px;"
+                    onclick="document.getElementById('inputImageFile').click()">🖼️ EDIT IMAGE
+                SMORFIA
+            </button>
+            <button class="btn-game"
+                    style="background: #d32f2f; font-size: 0.8rem; padding: 5px 8px;"
+                    onclick="resetModImage()">🔄 RESTORE IMAGE
+            </button>
         </div>
     </div>
 
     <div style="width: 95%; max-width: 400px; margin-bottom: 10px;">
-        <label style="display: block; font-size: 0.8rem; color: #ffc107; margin-bottom: 3px; text-align: left; font-weight: bold;">TXT SMORFIA:</label>
-        <input type="text" id="NomeSmorfia" style="width: 100%; padding: 8px; font-size: 1.05rem; font-weight: bold; border-radius: 5px; border: 2px solid #4a76a8; background: #111; color: #fff; text-transform: uppercase;">
+        <label style="display: block; font-size: 0.8rem; color: #ffc107; margin-bottom: 3px; text-align: left; font-weight: bold;">TXT
+            SMORFIA:</label>
+        <input type="text" id="NomeSmorfia"
+               style="width: 100%; padding: 8px; font-size: 1.05rem; font-weight: bold; border-radius: 5px; border: 2px solid #4a76a8; background: #111; color: #fff; text-transform: uppercase;">
     </div>
 
     <div style="display: flex; justify-content: space-between; align-items: center; width: 95%; max-width: 400px; margin-bottom: 12px; gap: 5px;">
-        <button id="btnMicrofono" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #d32f2f; font-size: 0.85rem;" onclick="toggleModRecord()">🎤 RECORD</button>
-        <button id="btnAscolta" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #1976d2; font-size: 0.85rem;" onclick="playModAudio()">▶️ AUDIO</button>
-        <button id="btnSave" class="btn-main" style="width: 32%; padding: 10px 5px; margin: 0; background: #2e7d32; font-size: 0.85rem;" onclick="saveModSmorfia()">💾 SAVE</button>
+        <button id="btnMicrofono" class="btn-main"
+                style="width: 32%; padding: 10px 5px; margin: 0; background: #d32f2f; font-size: 0.85rem;"
+                onclick="toggleModRecord()">🎤 RECORD
+        </button>
+        <button id="btnAscolta" class="btn-main"
+                style="width: 32%; padding: 10px 5px; margin: 0; background: #1976d2; font-size: 0.85rem;"
+                onclick="playModAudio()">▶️ AUDIO
+        </button>
+        <button id="btnSave" class="btn-main"
+                style="width: 32%; padding: 10px 5px; margin: 0; background: #2e7d32; font-size: 0.85rem;"
+                onclick="saveModSmorfia()">💾 SAVE
+        </button>
     </div>
 
-    <button class="btn-main btn-secondary" style="width: 80%; max-width: 300px; padding: 10px;" onclick="closeModSmorfia()">BACK (0)</button>
+    <button class="btn-main btn-secondary" style="width: 80%; max-width: 300px; padding: 10px;"
+            onclick="closeModSmorfia()">BACK (0)
+    </button>
 </div>
 
 <!-- LARGE SMORFIA OVERLAY -->
@@ -609,16 +663,6 @@
                 android?.sendGameRequest(window.callerIp, req);
             });
         }
-
-        if (android && typeof android.showAdAndReload === 'function') {
-            android.showAdAndReload();
-        } else {
-            location.reload();
-        }
-    }
-
-    function showAlert(msg) {
-        alert(msg);
     }
 
     let cardPollInterval = null;
@@ -672,11 +716,11 @@
     }
 
     function handleEditSmorfiaClick() {
-            initSmorfiaBackup();
-            showScreen('screen-edit');
-            onModNumeroChanged();
-        }
-    
+        console.log("Edit Smorfia button clicked.");
+        initSmorfiaBackup();
+        showScreen('screen-edit');
+        onModNumeroChanged();
+    }
 
     function onModNumeroChanged() {
         const input = document.getElementById('inputNumero');
@@ -889,17 +933,15 @@
     window.clientId = getClientId();
     window.playerNum = window.playerNum || 1;
     window.totalPlayers = window.totalPlayers || 1;
-
     let webEventSource = null;
     let onlineOccupiedMap = {};
 
-    function initWebRealtimeSync() {
-        const android = getAndroidInterface();
-        if (android) return; // Se siamo sull'app Android, la sincronizzazione usa il GameServer locale
 
+    function initWebRealtimeSync() {
         const callerIdInput = document.getElementById('caller-id-input') || document.getElementById('caller-id-input-caller');
         const callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '1234';
         const topic = 'voicetombola_' + (callerId || '1234');
+
 
         if (webEventSource) {
             try { webEventSource.close(); } catch(e){}
@@ -954,6 +996,7 @@
         updateOccupiedCardsFromWebMap();
     }
 
+
     function updateOccupiedCardsFromWebMap() {
         occupiedCards = [];
         for (let cardId in onlineOccupiedMap) {
@@ -965,6 +1008,7 @@
     }
 
     /* 1) Sostituisci renderCardGrid() */
+
 function renderCardGrid() {
     const container = document.getElementById('card-grid-container');
     if (!container) return;
@@ -973,7 +1017,7 @@ function renderCardGrid() {
     // Consentire la scelta di tutte le 72 cartelle (da 1 a 72)
     for (let c = 1; c <= 72; c++) {
         const isSelected = chosenCardIds.includes(c);
-        const isOccupiedByOther = occupiedCards.includes(c);
+        const isOccupiedByOther = occupiedCards.includes(c) && !isSelected;
 
         // Se la cartella è già stata scelta da un altro giocatore, SCOMPARE DALLA GRIGLIA!
         if (isOccupiedByOther) continue;
@@ -994,10 +1038,11 @@ function renderCardGrid() {
 function toggleCardSelection(id) {
     const nid = Number(id);
 
-    if (occupiedCards.includes(nid)) {
+    if (occupiedCards.includes(nid) && !chosenCardIds.includes(nid)) {
         showAlert("Card already selected by another player!");
         return;
     }
+
 
     const index = chosenCardIds.indexOf(nid);
     if (index >= 0) {
@@ -1036,6 +1081,7 @@ function toggleCardSelection(id) {
         }
         if (!window.callerIp) {
             onPlayerIdEntered();
+            updateOccupiedCardsFromWebMap();
             return;
         }
         const req = JSON.stringify({ action: "getOccupied", clientId: window.clientId });
@@ -1044,28 +1090,30 @@ function toggleCardSelection(id) {
 
     function claimCardOnServer(id) {
         const android = getAndroidInterface();
-        if (!android) {
-            onlineOccupiedMap[id] = window.clientId;
-            sendWebRealtimeMsg({ action: "claimCard", cardId: id, clientId: window.clientId });
-            return;
+        onlineOccupiedMap[id] = window.clientId;
+        sendWebRealtimeMsg({ action: "claimCard", cardId: id, clientId: window.clientId });
+
+        if (android) {
+            if (!window.callerIp) {
+                onPlayerIdEntered();
+            } else {
+                const req = JSON.stringify({ action: "claimCard", cardId: id, clientId: window.clientId });
+                android.sendGameRequest(window.callerIp, req);
+            }
         }
-        if (!window.callerIp) {
-            onPlayerIdEntered();
-            return;
-        }
-        const req = JSON.stringify({ action: "claimCard", cardId: id, clientId: window.clientId });
-        android?.sendGameRequest(window.callerIp, req);
     }
 
     function releaseCardOnServer(id) {
         const android = getAndroidInterface();
-        if (!android) {
-            delete onlineOccupiedMap[id];
-            sendWebRealtimeMsg({ action: "releaseCard", cardId: id, clientId: window.clientId });
-            return;
+        delete onlineOccupiedMap[id];
+        sendWebRealtimeMsg({ action: "releaseCard", cardId: id, clientId: window.clientId });
+
+        if (android) {
+            if (window.callerIp) {
+                const req = JSON.stringify({ action: "releaseCard", cardId: id, clientId: window.clientId });
+                android.sendGameRequest(window.callerIp, req);
+            }
         }
-        const req = JSON.stringify({ action: "releaseCard", cardId: id, clientId: window.clientId });
-        android?.sendGameRequest(window.callerIp, req);
     }
 
     window.addEventListener('storage', fetchOccupiedCards);
@@ -1143,12 +1191,19 @@ function toggleCardSelection(id) {
         const res = JSON.parse(responseJson);
 
         if (Array.isArray(res.cards)) {
-            occupiedCards = [...new Set(res.cards.map(x => Number(x)).filter(n => !isNaN(n)))];
+            for (let k in onlineOccupiedMap) {
+                if (onlineOccupiedMap[k] === "server_occupied") {
+                    delete onlineOccupiedMap[k];
+                }
+            }
+            const serverCards = res.cards.map(x => Number(x)).filter(n => !isNaN(n));
+            serverCards.forEach(cardId => {
+                if (!chosenCardIds.includes(cardId)) {
+                    onlineOccupiedMap[cardId] = "server_occupied";
+                }
+            });
+            updateOccupiedCardsFromWebMap();
         }
-
-        // Rimosso codice per PlayerNum e Turni
-
-        renderCardGrid();
 
         if (res.status === "error") {
             if (res.message && res.message.includes("Maximum 6 online players allowed")) {
@@ -1161,7 +1216,6 @@ function toggleCardSelection(id) {
                 }
                 showAlert("Card already in play!");
                 fetchOccupiedCards();
-                renderCardGrid();
             } else {
                 showAlert("Server Error: " + (res.message || "unknown error"));
             }
@@ -1421,7 +1475,7 @@ function toggleCardSelection(id) {
 
         const mini = document.getElementById('smorfia-mini');
         if (mini) {
-            mini.src = "./smorfia/" + String(n).padStart(2, '0') + ".png";
+            mini.src = "smorfia/" + String(n).padStart(2, '0') + ".png";
             mini.style.display = 'block';
         }
 
@@ -1569,13 +1623,355 @@ function toggleCardSelection(id) {
                     let val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
                     if (val.length > 6) val = val.substring(0, 6);
                     syncInputs(val);
-                    if (input === callerIdInputPlayer && val.length >= 3) {
+                    if (val.length >= 3) {
                         onPlayerIdEntered();
+                        initWebRealtimeSync();
                     }
                 });
             }
         });
     });
+
+window.playerAutoMarkWifi=false;window.lastWifiMarkedNum=0;window.wifiPollTimer=null;window.wifiWaitTimer=null;window.callerStatsTimer=null;
+const PLAY_STORE_URL="https://buymeacoffee.com/antonio194509";
+const COFFEE_URL="https://buymeacoffee.com/antonio194509";
+const wifiSvg=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`;
+window.shareTombolaApp = function() {
+  const msg = "🎲 Gioca con noi a Smorfia Tombola Vocale in Wi-Fi! / Play Voice Tombola with us on Wi-Fi! " + PLAY_STORE_URL;
+  if (navigator.share) {
+    navigator.share({ title: "Smorfia Tombola Vocale", text: msg, url: PLAY_STORE_URL }).catch(() => {});
+  } else {
+    window.open("https://whatsapp.com" + encodeURIComponent(msg), "_blank");
+  }
+};
+
+window.openCoffeeSupport = function() {
+  window.open(COFFEE_URL, "_blank");
+};
+
+window.injectRetentionBanners = function() {
+  const old = document.getElementById('holiday-coffee-banner');
+  if (old) old.remove();
+
+  // Controlla se siamo nel periodo feste (dal 20 Dicembre al 6 Gennaio)
+  const oggi = new Date();
+  const mese = oggi.getMonth(); // 11 = Dicembre, 0 = Gennaio
+  const giorno = oggi.getDate();
+  const finoEpifania = (mese === 11 && giorno >= 20) || (mese === 0 && giorno <= 6);
+
+  // Cerca il contenitore del testo LEGGIMI / README
+  const readmeBox = Array.from(document.querySelectorAll('div, p, h6')).find(el =>
+    el.textContent && el.textContent.includes('The app opens by asking you to choose')
+  );
+
+  if (!readmeBox) {
+    setTimeout(window.injectRetentionBanners, 300);
+    return;
+  }
+
+  // Mostra la riga Capodanno/Epifania solo fino al 6 Gennaio
+  const rigaFeste = finoEpifania
+    ? '<div style="color:#FFEB3B;font-weight:bold;margin-bottom:6px;">🎉 Tienila fino all\'Epifania (6 Gennaio) per Capodanno e Befana!<br><span style="font-weight:normal;color:#FFF9C4;">Keep it until Epiphany (Jan 6) for New Year &amp; Befana!</span></div>'
+    : '';
+
+  const stileSep = finoEpifania ? 'margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.25);' : '';
+
+  const bannerHtml =
+    '<div id="holiday-coffee-banner" style="margin:6px auto 12px auto;padding:10px 12px;max-width:360px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,213,79,0.55);border-radius:10px;text-align:center;color:#fff;font-size:0.8rem;line-height:1.35;">' +
+      rigaFeste +
+      '<div onclick="openCoffeeSupport()" style="' + stileSep + 'cursor:pointer;color:#FFD54F;">☕ Ti piace <b>Smorfia Tombola Vocale</b>? Offri allo staff degli sviluppatori uno (o più) caffè!<br><span style="font-size:0.74rem;color:#FFE082;">Enjoying <b>Smorfia Tombola Vocale</b>? Buy the developer staff one (or more) coffees!</span></div>' +
+    '</div>';
+
+  // 'afterbegin' lo mette IN ALTO dentro LEGGIMI / README, subito prima del testo delle istruzioni
+  readmeBox.insertAdjacentHTML('afterbegin', bannerHtml);
+};
+
+window.addWifiBox = function() {
+  const html = `<div style="margin:6px auto;text-align:center"><button type="button" class="bMan" onclick="setWifi(false)" style="padding:7px 10px;background:${!window.playerAutoMarkWifi?'#2E7D32':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${!window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">👆 MANUALE / MANUAL</button> <button type="button" class="bWif" onclick="setWifi(true)" style="padding:7px 10px;background:${window.playerAutoMarkWifi?'#0288D1':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">${wifiSvg}AUTO Wi-Fi</button><div id="wifi-wait-msg" style="font-size:0.78rem;color:#FFEB3B;margin-top:5px;font-weight:bold;"></div><div style="font-size:0.74rem;color:#FFD54F;margin-top:3px;">🔒 Cartelle 1–24 riservate per cartacee / Cards 1–24 reserved for physical (25–72)</div></div>`;
+  const g = document.getElementById('card-grid-container');
+  if (g && !document.getElementById('wifi-box-1')) g.insertAdjacentHTML('beforebegin', `<div id="wifi-box-1">${html}</div>`);
+  if (!document.getElementById('fix-6cards')) {
+    document.head.insertAdjacentHTML('beforeend', '<style id="fix-6cards">.player-card .cell{height:22px!important;line-height:22px!important;font-size:0.85rem!important;}#cartelle-container{padding-bottom:35px!important;}#caller-id-input,#caller-id-input-caller,label[for="caller-id-input"],label[for="caller-id-input-caller"]{display:none!important;}</style>');
+    ['caller-id-input', 'caller-id-input-caller'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.value = 'WIFI';
+        if (el.previousElementSibling) el.previousElementSibling.style.display = 'none';
+      }
+    });
+  }
+};
+
+window.stopWifiWait = function() {
+  clearInterval(window.wifiWaitTimer);
+  window.wifiWaitTimer = null;
+  const m = document.getElementById('wifi-wait-msg');
+  if (m) m.innerText = '';
+  const b = document.querySelector('#screen-player-setup .btn-player');
+  if (b) { b.innerText = 'START'; b.disabled = false; }
+};
+
+window.startWifiWait = function(autoEnter) {
+  clearInterval(window.wifiWaitTimer);
+  const m = document.getElementById('wifi-wait-msg');
+  if (window.callerIp) {
+    if (m) m.innerText = '✅ Presentatore connesso in Wi-Fi! / Caller connected on Wi-Fi!';
+    if (autoEnter) { window.stopWifiWait(); window.userRole = 'player'; userRole = 'player'; showScreen('screen-game'); initGame(); }
+    return;
+  }
+  if (m) m.innerText = "⏳ In attesa dello START GAME del Presentatore... / Waiting for Caller...";
+  if (autoEnter) {
+    const b = document.querySelector('#screen-player-setup .btn-player');
+    if (b) { b.innerText = '⏳ ATTESA / WAITING...'; b.disabled = true; }
+  }
+  window.pendingRole = autoEnter ? 'player_wait' : 'wifi_probe';
+  getAndroidInterface()?.checkLocalCaller('WIFI');
+  window.wifiWaitTimer = setInterval(() => {
+    if (window.callerIp) { clearInterval(window.wifiWaitTimer); return; }
+    window.pendingRole = autoEnter ? 'player_wait' : 'wifi_probe';
+    getAndroidInterface()?.checkLocalCaller('WIFI');
+  }, 2600);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  window.addWifiBox();
+  window.injectRetentionBanners();
+});
+
+window.injectRetentionBanners = function() {
+  const old = document.getElementById('holiday-coffee-banner');
+  if (old) old.remove();
+
+  // Trova SOLO l'elemento specifico che contiene il testo del README (escludendo i contenitori grandi della pagina)
+  const readmeText = Array.from(document.querySelectorAll('h6, p, div')).find(el =>
+    el.textContent &&
+    el.textContent.includes('The app opens by asking you to choose') &&
+    !el.querySelector('button') // Esclude i contenitori esterni che contengono anche i pulsanti CALLER/PLAYER
+  );
+
+  if (!readmeText) return;
+
+  const oggi = new Date();
+  const mese = oggi.getMonth(); // 11 = Dicembre, 0 = Gennaio
+  const giorno = oggi.getDate();
+  const finoEpifania = (mese === 11 && giorno >= 20) || (mese === 0 && giorno <= 6);
+
+  const rigaFeste = finoEpifania
+    ? '<div style="color:#FFEB3B;font-weight:bold;margin-bottom:6px;">🎉 Tienila fino all\'Epifania (6 Gennaio) per Capodanno e Befana!<br><span style="font-weight:normal;color:#FFF9C4;">Keep it until Epiphany (Jan 6) for New Year &amp; Befana!</span></div>'
+    : '';
+
+  const stileSep = finoEpifania ? 'margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.25);' : '';
+
+  const bannerHtml =
+    '<div id="holiday-coffee-banner" style="margin:6px auto 10px auto;padding:10px 12px;max-width:340px;background:rgba(0,0,0,0.6);border:1px solid rgba(255,213,79,0.6);border-radius:10px;text-align:center;color:#fff;font-size:0.8rem;line-height:1.35;">' +
+      rigaFeste +
+      '<div onclick="openCoffeeSupport()" style="' + stileSep + 'cursor:pointer;color:#FFD54F;">☕ Ti piace <b>Smorfia Tombola Vocale</b>? Offri allo staff degli sviluppatori uno (o più) caffè!<br><span style="font-size:0.74rem;color:#FFE082;">Enjoying <b>Smorfia Tombola Vocale</b>? Buy the developer staff one (or more) coffees!</span></div>' +
+    '</div>';
+
+  // Lo inserisce subito prima del testo delle istruzioni (quindi appare SOLO quando apri LEGGIMI)
+  readmeText.insertAdjacentHTML('beforebegin', bannerHtml);
+};
+
+window.addWifiBox=function(){
+  const html=`<div style="margin:6px auto;text-align:center"><button type="button" class="bMan" onclick="setWifi(false)" style="padding:7px 10px;background:${!window.playerAutoMarkWifi?'#2E7D32':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${!window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">👆 MANUALE / MANUAL</button> <button type="button" class="bWif" onclick="setWifi(true)" style="padding:7px 10px;background:${window.playerAutoMarkWifi?'#0288D1':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">${wifiSvg}AUTO Wi-Fi</button><div id="wifi-wait-msg" style="font-size:0.78rem;color:#FFEB3B;margin-top:5px;font-weight:bold;"></div><div style="font-size:0.74rem;color:#FFD54F;margin-top:3px;">🔒 Cartelle 1–24 riservate per cartacee / Cards 1–24 reserved for physical (25–72)</div></div>`;
+  const g=document.getElementById('card-grid-container');if(g&&!document.getElementById('wifi-box-1'))g.insertAdjacentHTML('beforebegin',`<div id="wifi-box-1">${html}</div>`);
+  if(!document.getElementById('fix-6cards')){
+    document.head.insertAdjacentHTML('beforeend','<style id="fix-6cards">.player-card .cell{height:22px!important;line-height:22px!important;font-size:0.85rem!important;}#cartelle-container{padding-bottom:35px!important;}#caller-id-input,#caller-id-input-caller,label[for="caller-id-input"],label[for="caller-id-input-caller"]{display:none!important;}</style>');
+    ['caller-id-input','caller-id-input-caller'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='WIFI';if(el.previousElementSibling)el.previousElementSibling.style.display='none';}});
+  }
+};
+
+window.stopWifiWait=function(){clearInterval(window.wifiWaitTimer);window.wifiWaitTimer=null;const m=document.getElementById('wifi-wait-msg');if(m)m.innerText='';const b=document.querySelector('#screen-player-setup .btn-player');if(b){b.innerText='START';b.disabled=false;}};
+window.startWifiWait=function(autoEnter){
+  clearInterval(window.wifiWaitTimer);
+  const m=document.getElementById('wifi-wait-msg');
+  if(window.callerIp){if(m)m.innerText='✅ Presentatore connesso in Wi-Fi! / Caller connected on Wi-Fi!';if(autoEnter){window.stopWifiWait();window.userRole='player';userRole='player';showScreen('screen-game');initGame();}return;}
+  if(m)m.innerText="⏳ In attesa dello START GAME del Presentatore... / Waiting for Caller...";
+  if(autoEnter){const b=document.querySelector('#screen-player-setup .btn-player');if(b){b.innerText='⏳ ATTESA / WAITING...';b.disabled=true;}}
+  window.pendingRole=autoEnter?'player_wait':'wifi_probe';
+  getAndroidInterface()?.checkLocalCaller('WIFI');
+  window.wifiWaitTimer=setInterval(()=>{
+    if(window.callerIp){clearInterval(window.wifiWaitTimer);return;}
+    window.pendingRole=autoEnter?'player_wait':'wifi_probe';
+    getAndroidInterface()?.checkLocalCaller('WIFI');
+  },2600);
+};
+
+window.injectRetentionBanners = function() {
+  if (document.getElementById('holiday-coffee-banner')) return;
+
+  let target = document.getElementById('screen-home') || document.querySelector('.screen.active');
+  if (!target) {
+    const btns = Array.from(document.querySelectorAll('button'));
+    const roleBtn = btns.find(b => /CALLER|PLAYER/i.test(b.textContent));
+    if (roleBtn) target = roleBtn.parentElement;
+  }
+  if (!target) {
+    setTimeout(window.injectRetentionBanners, 300);
+    return;
+  }
+
+  const bannerHtml =
+    '<div id="holiday-coffee-banner" style="margin:14px auto;padding:10px 12px;max-width:360px;background:rgba(0,0,0,0.55);border:1px solid rgba(255,213,79,0.6);border-radius:10px;text-align:center;color:#fff;font-size:0.82rem;line-height:1.4;position:relative;z-index:10;">' +
+      '<div style="color:#FFEB3B;font-weight:bold;margin-bottom:6px;">🎉 Tienila fino all\'Epifania (6 Gennaio) per Capodanno e Befana!<br><span style="font-weight:normal;color:#FFF9C4;">Keep it until Epiphany (Jan 6) for New Year &amp; Befana!</span></div>' +
+      '<div onclick="openCoffeeSupport()" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.25);cursor:pointer;color:#FFD54F;">☕ Ti piace <b>Smorfia Tombola Vocale</b>? Offri allo staff degli sviluppatori uno (o più) caffè!<br><span style="font-size:0.75rem;color:#FFE082;">Enjoying <b>Smorfia Tombola Vocale</b>? Buy the developer staff one (or more) coffees!</span></div>' +
+    '</div>';
+
+  target.insertAdjacentHTML('afterend', bannerHtml);
+};
+
+window.addWifiBox = function() {
+  const html = `<div style="margin:6px auto;text-align:center"><button type="button" class="bMan" onclick="setWifi(false)" style="padding:7px 10px;background:${!window.playerAutoMarkWifi?'#2E7D32':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${!window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">👆 MANUALE / MANUAL</button> <button type="button" class="bWif" onclick="setWifi(true)" style="padding:7px 10px;background:${window.playerAutoMarkWifi?'#0288D1':'#455A64'};color:#fff;font-weight:bold;border-radius:8px;border:2px solid ${window.playerAutoMarkWifi?'#fff':'transparent'};font-size:0.78rem;">${wifiSvg}AUTO Wi-Fi</button><div id="wifi-wait-msg" style="font-size:0.78rem;color:#FFEB3B;margin-top:5px;font-weight:bold;"></div><div style="font-size:0.74rem;color:#FFD54F;margin-top:3px;">🔒 Cartelle 1–24 riservate per cartacee / Cards 1–24 reserved for physical (25–72)</div></div>`;
+  const g = document.getElementById('card-grid-container');
+  if (g && !document.getElementById('wifi-box-1')) g.insertAdjacentHTML('beforebegin', `<div id="wifi-box-1">${html}</div>`);
+  if (!document.getElementById('fix-6cards')) {
+    document.head.insertAdjacentHTML('beforeend', '<style id="fix-6cards">.player-card .cell{height:22px!important;line-height:22px!important;font-size:0.85rem!important;}#cartelle-container{padding-bottom:35px!important;}#caller-id-input,#caller-id-input-caller,label[for="caller-id-input"],label[for="caller-id-input-caller"]{display:none!important;}</style>');
+    ['caller-id-input', 'caller-id-input-caller'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.value = 'WIFI';
+        if (el.previousElementSibling) el.previousElementSibling.style.display = 'none';
+      }
+    });
+  }
+};
+
+window.stopWifiWait = function() {
+  clearInterval(window.wifiWaitTimer);
+  window.wifiWaitTimer = null;
+  const m = document.getElementById('wifi-wait-msg');
+  if (m) m.innerText = '';
+  const b = document.querySelector('#screen-player-setup .btn-player');
+  if (b) { b.innerText = 'START'; b.disabled = false; }
+};
+
+window.startWifiWait = function(autoEnter) {
+  clearInterval(window.wifiWaitTimer);
+  const m = document.getElementById('wifi-wait-msg');
+  if (window.callerIp) {
+    if (m) m.innerText = '✅ Presentatore connesso in Wi-Fi! / Caller connected on Wi-Fi!';
+    if (autoEnter) { window.stopWifiWait(); window.userRole = 'player'; userRole = 'player'; showScreen('screen-game'); initGame(); }
+    return;
+  }
+  if (m) m.innerText = "⏳ In attesa dello START GAME del Presentatore... / Waiting for Caller...";
+  if (autoEnter) {
+    const b = document.querySelector('#screen-player-setup .btn-player');
+    if (b) { b.innerText = '⏳ ATTESA / WAITING...'; b.disabled = true; }
+  }
+  window.pendingRole = autoEnter ? 'player_wait' : 'wifi_probe';
+  getAndroidInterface()?.checkLocalCaller('WIFI');
+  window.wifiWaitTimer = setInterval(() => {
+    if (window.callerIp) { clearInterval(window.wifiWaitTimer); return; }
+    window.pendingRole = autoEnter ? 'player_wait' : 'wifi_probe';
+    getAndroidInterface()?.checkLocalCaller('WIFI');
+  }, 2600);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  window.addWifiBox();
+  window.injectRetentionBanners();
+});
+
+
+renderCardGrid=function(){
+  const container=document.getElementById('card-grid-container');if(!container)return;
+  let html="";
+  for(let c=25;c<=72;c++){
+    const isSelected=chosenCardIds.includes(c);
+    const isOccupiedByOther=occupiedCards.includes(c)&&!isSelected;
+    if(isOccupiedByOther)continue;
+    html+=`<div id="card-flag-${c}" class="card-flag ${isSelected?'selected':''}" onclick="toggleCardSelection(${c})">${c}</div>`;
+  }
+  container.innerHTML=html;
+  const info=document.getElementById('cards-count-info');if(info)info.innerText=`Selezionate / Selected: ${chosenCardIds.length}/6`;
+  window.addWifiBox();
+};
+window.startWifiPolling=function(){
+  clearInterval(window.wifiPollTimer);
+  if(userRole!=='player'||!window.playerAutoMarkWifi)return;
+  window.wifiPollTimer=setInterval(()=>{
+    if(!window.callerIp){getAndroidInterface()?.checkLocalCaller('WIFI');return;}
+    getAndroidInterface()?.sendGameRequest(window.callerIp,JSON.stringify({action:'getDrawn',clientId:window.clientId}));
+  },1200);
+};
+window.setWifi=function(a){
+  window.playerAutoMarkWifi=a;
+  document.querySelectorAll('.bWif').forEach(b=>{b.style.background=a?'#0288D1':'#455A64';b.style.borderColor=a?'#fff':'transparent';});
+  document.querySelectorAll('.bMan').forEach(b=>{b.style.background=!a?'#2E7D32':'#455A64';b.style.borderColor=!a?'#fff':'transparent';});
+  if(a){window.startWifiWait(false);chosenCardIds.forEach(id=>window._ccs(id));}
+  else{window.stopWifiWait();clearInterval(window.wifiPollTimer);chosenCardIds.forEach(id=>window._rcs(id));}
+};
+window._ccs=claimCardOnServer;claimCardOnServer=id=>{if(window.playerAutoMarkWifi)window._ccs(id);};
+window._rcs=releaseCardOnServer;releaseCardOnServer=id=>{if(window.playerAutoMarkWifi)window._rcs(id);};
+window._olc=window.onLocalCallerChecked;
+window.onLocalCallerChecked=function(isActive,hostIp){
+  if(isActive&&hostIp){
+    window.callerIp=hostIp;
+    const m=document.getElementById('wifi-wait-msg');if(m)m.innerText='✅ Presentatore connesso in Wi-Fi! / Caller connected on Wi-Fi!';
+    if(window.pendingRole==='player_wait'){
+      window.stopWifiWait();
+      window.userRole='player';userRole='player';showScreen('screen-game');initGame();
+      window.pendingRole=null;return;
+    }
+    window.pendingRole=null;return;
+  }
+  if(window.pendingRole==='player_wait'||window.pendingRole==='wifi_probe')return;
+  window._olc(isActive,hostIp);
+};
+window.updateCallerOnlineStats = function() {
+  let badge = document.getElementById('caller-wifi-stats');
+
+  // 1. Verifica che il ruolo sia 'caller' (anche se scritto 'CALLER')
+  const isCaller = (typeof userRole !== 'undefined' && String(userRole).toLowerCase() === 'caller');
+
+  // 2. Se NON è il caller, nasconde il badge (se esiste) ed esce
+  if (!isCaller) {
+    if (badge) badge.style.display = 'none';
+    return;
+  }
+
+  // 3. Se È il caller, lo crea se non esiste ancora
+  if (!badge) {
+    const tab = document.getElementById('tabellone') || document.getElementById('live-controls');
+    if (tab) {
+      tab.insertAdjacentHTML('beforebegin', '<div id="caller-wifi-stats" style="margin:6px 0;font-weight:bold;">👥 Giocatori / Players: 0 | 🎟️ Cartelle / Cards: 0 <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button></div>');
+    }
+    badge = document.getElementById('caller-wifi-stats');
+  }
+
+  // Assicura che sia visibile quando sei Caller
+  if (badge) badge.style.display = 'block';
+
+  try {
+    const raw = getAndroidInterface()?.getOnlineSummary();
+    if (raw && badge) {
+      const s = JSON.parse(raw);
+      badge.innerHTML = '👥 Giocatori / Players: ' + s.players + ' | 🎟️ Cartelle / Cards: ' + s.cards + ' <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button>';
+    }
+  } catch (e) {}
+};
+
+window._a=aggiornaUI;aggiornaUI=n=>{window._a(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
+window._n=annullaNumero;annullaNumero=n=>{window._n(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
+window._i=initGame;initGame=()=>{
+window._i();window.addWifiBox();window.stopWifiWait();clearInterval(window.wifiPollTimer);clearInterval(window.callerStatsTimer);window.lastWifiMarkedNum=0;
+const oldBadge=document.getElementById('caller-wifi-stats');if(oldBadge)oldBadge.remove();
+if(userRole==='caller'){
+getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));
+window.updateCallerOnlineStats();
+window.callerStatsTimer=setInterval(window.updateCallerOnlineStats,2000);
+}else if(userRole==='player'&&window.playerAutoMarkWifi){
+if(chosenCardIds.length>0)chosenCardIds.forEach(id=>window._ccs(id));
+window.startWifiPolling();
+}
+};
+window._r=window.onGameResponse;window.onGameResponse=j=>{
+window._r(j);
+try{const res=JSON.parse(j);if(Array.isArray(res.drawn)&&userRole==='player'&&window.playerAutoMarkWifi){const l=res.drawn.map(Number);const ht=document.getElementById('header-title');if(ht)ht.innerText='WI-FI OK ('+l.length+')';document.querySelectorAll('#cartelle-container .cell').forEach(c=>{if(l.includes(+c.innerText))c.classList.add('marked');});if(l.length&&l[l.length-1]!==window.lastWifiMarkedNum){window.lastWifiMarkedNum=l[l.length-1];aggiornaUI(window.lastWifiMarkedNum);}}}catch(e){}
+};
+
+
 </script>
 </body>
 </html>
+
