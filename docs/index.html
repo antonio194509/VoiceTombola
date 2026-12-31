@@ -341,70 +341,10 @@
     <script>
         window.getAndroidInterface = function() { return window.Android || window.android || null; };
         window.showAlert = function(msg) { alert(msg); };
-         window.startGame = function(role) {
-    if (role === 'player' && typeof chosenCardIds !== 'undefined' && chosenCardIds.length === 0) {
-        showAlert("Seleziona almeno una cartella! / Please choose your cards!");
-        return;
-    }
 
-    // 1. Se è PLAYER in modalità MANUALE (senza Wi-Fi), entra SUBITO nel gioco
-    if (role === 'player' && !window.playerAutoMarkWifi) {
-        window.userRole = 'player';
-        if (typeof userRole !== 'undefined') userRole = 'player';
-        showScreen('screen-game');
-        if (typeof initGame === 'function') initGame();
-        return true;
-    }
 
-    // 2. Se è PLAYER in modalità AUTO Wi-Fi, avvia l'attesa Wi-Fi senza chiedere CALLER ID
-    if (role === 'player' && window.playerAutoMarkWifi) {
-        if (typeof window.startWifiWait === 'function') {
-            window.startWifiWait(true);
-            return true;
-        }
-    }
 
-    // 3. Logica originale per il CALLER (se non c'è rete o checkLocalCaller non risponde, parte comunque in locale)
-    const callerIdInput = document.getElementById('caller-id-input-caller');
-    let callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : 'WIFI';
-    if (!callerId || callerId.length < 3) callerId = 'WIFI';
-
-    const androidBridge = getAndroidInterface();
-    const btn = document.querySelector('#screen-caller-menu .btn-caller');
-    const originalText = btn ? (btn.dataset.origText || btn.innerText) : '';
-    if (btn && !btn.dataset.origText) btn.dataset.origText = originalText;
-
-    if (androidBridge && typeof androidBridge.checkLocalCaller === 'function') {
-        if (btn) {
-            btn.innerText = 'CHECKING...';
-            btn.disabled = true;
-        }
-        window.pendingRole = role;
-        window.pendingId = callerId;
-
-        window.checkTimeout = setTimeout(() => {
-            if (btn) {
-                btn.innerText = btn.dataset.origText || originalText;
-                btn.disabled = false;
-            }
-            window.userRole = role;
-            if (typeof userRole !== 'undefined') userRole = role;
-            showScreen('screen-game');
-            if (typeof initGame === 'function') initGame();
-        }, 2500);
-
-        androidBridge.checkLocalCaller(callerId);
-        return true;
-    }
-
-    window.userRole = role;
-    if (typeof userRole !== 'undefined') userRole = role;
-    showScreen('screen-game');
-    if (typeof initGame === 'function') initGame();
-    return false;
-};
-
-               window.restoreSmorfia = function() {
+        window.restoreSmorfia = function() {
             if (confirm("Restore original smorfia?")) {
                 const androidApi = typeof getAndroidInterface === 'function' ? getAndroidInterface() : null;
                 if (androidApi && typeof androidApi.restoreSmorfiaFromBackup === 'function') {
@@ -1666,46 +1606,68 @@ window.startWifiPolling=function(){
     getAndroidInterface()?.sendGameRequest(window.callerIp,JSON.stringify({action:'getDrawn',clientId:window.clientId}));
   },1200);
 };
-window.setWifi=function(a){
-  window.playerAutoMarkWifi=a;
-  document.querySelectorAll('.bWif').forEach(b=>{b.style.background=a?'#0288D1':'#455A64';b.style.borderColor=a?'#fff':'transparent';});
-  document.querySelectorAll('.bMan').forEach(b=>{b.style.background=!a?'#2E7D32':'#455A64';b.style.borderColor=!a?'#fff':'transparent';});
-  if(a){window.startWifiWait(false);chosenCardIds.forEach(id=>window._ccs(id));}
-  else{window.stopWifiWait();clearInterval(window.wifiPollTimer);chosenCardIds.forEach(id=>window._rcs(id));}
-};
-window._ccs=claimCardOnServer;claimCardOnServer=id=>{if(window.playerAutoMarkWifi)window._ccs(id);};
-window._rcs=releaseCardOnServer;releaseCardOnServer=id=>{if(window.playerAutoMarkWifi)window._rcs(id);};
-window._olc=window.onLocalCallerChecked;
-window.onLocalCallerChecked=function(isActive,hostIp){
-  if(isActive&&hostIp){
-    window.callerIp=hostIp;
-    const m=document.getElementById('wifi-wait-msg');if(m)m.innerText='✅ Presentatore connesso in Wi-Fi! / Caller connected on Wi-Fi!';
-    if(window.pendingRole==='player_wait'){
-      window.stopWifiWait();
-      window.userRole='player';userRole='player';showScreen('screen-game');initGame();
-      window.pendingRole=null;return;
-    }
-    window.pendingRole=null;return;
+window.setWifi = function(a) {
+  // 1. Se il Player clicca su AUTO Wi-Fi ma non ha rete o non c'è nessun Caller, blocca e resta in MANUALE
+  if (a && !navigator.onLine) {
+    showAlert("⚠️ Wi-Fi non attivo! Collega il telefono al Wi-Fi del Caller oppure usa MANUALE. / Wi-Fi is off! Connect to Wi-Fi or use MANUAL.");
+    a = false;
   }
-  if(window.pendingRole==='player_wait'||window.pendingRole==='wifi_probe')return;
-  window._olc(isActive,hostIp);
+
+  window.playerAutoMarkWifi = a;
+  document.querySelectorAll('.bWif').forEach(b => {
+    b.style.background = a ? '#0288D1' : '#455A64';
+    b.style.borderColor = a ? '#fff' : 'transparent';
+  });
+  document.querySelectorAll('.bMan').forEach(b => {
+    b.style.background = !a ? '#2E7D32' : '#455A64';
+    b.style.borderColor = !a ? '#fff' : 'transparent';
+  });
+
+  if (a) {
+    window.startWifiWait(false);
+    chosenCardIds.forEach(id => window._ccs(id));
+  } else {
+    window.stopWifiWait();
+    clearInterval(window.wifiPollTimer);
+    chosenCardIds.forEach(id => window._rcs(id));
+  }
 };
-window.updateCallerOnlineStats=function(){
-  if(userRole!=='caller')return;
-  let badge=document.getElementById('caller-wifi-stats');
-  if(!badge){
-    const tab=document.getElementById('tabellone')||document.getElementById('live-controls');
-if(tab)tab.insertAdjacentHTML('beforebegin','👥 Giocatori / Players: 0 | 🎟️ Cartelle / Cards: 0 📲 INVITA / INVITE');
-badge=document.getElementById('caller-wifi-stats');
-}
-try{
-const raw=getAndroidInterface()?.getOnlineSummary();
-if(raw&&badge){
-const s=JSON.parse(raw);
-badge.innerHTML = '👥 Giocatori / Players: ' + s.players + ' | 🎟️ Cartelle / Cards: ' + s.cards + ' <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button>';
-}
-}catch(e){}
+
+window.updateCallerOnlineStats = function() {
+  // Rimuove eventuali badge duplicati lasciandone al massimo uno
+  const allBadges = document.querySelectorAll('#caller-wifi-stats');
+  if (allBadges.length > 1) {
+    for (let i = 1; i < allBadges.length; i++) allBadges[i].remove();
+  }
+
+  let badge = document.getElementById('caller-wifi-stats');
+  const isCaller = (typeof userRole !== 'undefined' && String(userRole).toLowerCase() === 'caller');
+
+  // 2. Se NON è il Caller (es. è Player), elimina il banner e il tasto INVITA
+  if (!isCaller) {
+    if (badge) badge.remove();
+    return;
+  }
+
+  // 3. Se È il Caller, crea il banner UNA SOLA VOLTA
+  if (!badge) {
+    const tab = document.getElementById('tabellone') || document.getElementById('live-controls');
+    if (tab) {
+      tab.insertAdjacentHTML('beforebegin', '<div id="caller-wifi-stats" style="margin:6px 0;font-weight:bold;">👥 Giocatori / Players: 0 | 🎟️ Cartelle / Cards: 0 <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button></div>');
+    }
+    badge = document.getElementById('caller-wifi-stats');
+  }
+
+  // Aggiorna solo il testo interno senza mai aggiungerne un altro
+  try {
+    const raw = getAndroidInterface()?.getOnlineSummary?.();
+    if (raw && badge) {
+      const s = JSON.parse(raw);
+      badge.innerHTML = '👥 Giocatori / Players: ' + s.players + ' | 🎟️ Cartelle / Cards: ' + s.cards + ' <button type="button" onclick="shareTombolaApp()" style="margin-left:6px;padding:2px 7px;background:#25D366;color:#fff;border:none;border-radius:5px;font-size:0.72rem;font-weight:bold;cursor:pointer;">📲 INVITA / INVITE</button>';
+    }
+  } catch (e) {}
 };
+
 window._a=aggiornaUI;aggiornaUI=n=>{window._a(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
 window._n=annullaNumero;annullaNumero=n=>{window._n(n);if(userRole==='caller')getAndroidInterface()?.updateDrawnNumbers(JSON.stringify(estrazione));};
 window._i=initGame;initGame=()=>{
