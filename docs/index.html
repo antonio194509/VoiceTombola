@@ -1632,7 +1632,6 @@ window.setWifi = function(a) {
     chosenCardIds.forEach(id => window._rcs(id));
   }
 };
-
 window.updateCallerOnlineStats = function() {
   const isCaller = (typeof userRole !== 'undefined' && String(userRole).toLowerCase() === 'caller');
 
@@ -1641,13 +1640,17 @@ window.updateCallerOnlineStats = function() {
     if (!isCaller || idx > 0) el.remove();
   });
 
-  // Se NON è il Caller (es. Player), nasconde qualsiasi pulsante INVITA presente nella pagina
+    // Se NON è il Caller (es. Player), nasconde qualsiasi pulsante/link INVITA nella pagina
   if (!isCaller) {
-    document.querySelectorAll('[onclick*="shareTombolaApp"]').forEach(btn => btn.style.display = 'none');
+    document.querySelectorAll('button, a').forEach(el => {
+      if (/INVITA|INVITE/i.test(el.textContent)) {
+        el.style.display = 'none';
+      }
+    });
     return;
   }
 
-  // Se È il Caller, mostra eventuali pulsanti INVITA e crea il banner dentro #live-controls
+    // Se È il Caller, mostra eventuali pulsanti INVITA e crea il banner dentro #live-controls
   document.querySelectorAll('[onclick*="shareTombolaApp"]').forEach(btn => btn.style.display = 'inline-block');
 
   let badge = document.getElementById('caller-wifi-stats');
@@ -1723,7 +1726,7 @@ window.onGameResponse = j => {
   } catch (e) {}
 };
 
- 
+
 </script>
 </body>
 </html>
