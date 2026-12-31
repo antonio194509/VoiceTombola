@@ -341,72 +341,70 @@
     <script>
         window.getAndroidInterface = function() { return window.Android || window.android || null; };
         window.showAlert = function(msg) { alert(msg); };
+         window.startGame = function(role) {
+    if (role === 'player' && typeof chosenCardIds !== 'undefined' && chosenCardIds.length === 0) {
+        showAlert("Seleziona almeno una cartella! / Please choose your cards!");
+        return;
+    }
 
-        window.startGame = function(role) {
-            const callerIdInput = role === 'player'
-                ? document.getElementById('caller-id-input')
-                : document.getElementById('caller-id-input-caller');
-            let callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : '';
+    // 1. Se è PLAYER in modalità MANUALE (senza Wi-Fi), entra SUBITO nel gioco
+    if (role === 'player' && !window.playerAutoMarkWifi) {
+        window.userRole = 'player';
+        if (typeof userRole !== 'undefined') userRole = 'player';
+        showScreen('screen-game');
+        if (typeof initGame === 'function') initGame();
+        return true;
+    }
 
-            if (!callerId || callerId.length < 3) {
-                showAlert(role === 'player'
-                    ? "Please enter the exact CALLER ID provided by the Presenter!"
-                    : "Please enter a valid CALLER ID (at least 3 characters)!");
-                return;
-            }
+    // 2. Se è PLAYER in modalità AUTO Wi-Fi, avvia l'attesa Wi-Fi senza chiedere CALLER ID
+    if (role === 'player' && window.playerAutoMarkWifi) {
+        if (typeof window.startWifiWait === 'function') {
+            window.startWifiWait(true);
+            return true;
+        }
+    }
 
-            if (role === 'player' && typeof chosenCardIds !== 'undefined' && chosenCardIds.length === 0) {
-                showAlert("Please choose your cards!");
-                return;
-            }
+    // 3. Logica originale per il CALLER (se non c'è rete o checkLocalCaller non risponde, parte comunque in locale)
+    const callerIdInput = document.getElementById('caller-id-input-caller');
+    let callerId = callerIdInput ? callerIdInput.value.toUpperCase().trim() : 'WIFI';
+    if (!callerId || callerId.length < 3) callerId = 'WIFI';
 
-            const androidBridge = (typeof window !== 'undefined' && window.android) ? window.android : null;
-            const btn = role === 'caller'
-                ? document.querySelector('#screen-caller-menu .btn-caller')
-                : document.querySelector('#screen-player-setup .btn-player');
-            const originalText = btn ? (btn.dataset.origText || btn.innerText) : '';
-            if (btn && !btn.dataset.origText) btn.dataset.origText = originalText;
+    const androidBridge = getAndroidInterface();
+    const btn = document.querySelector('#screen-caller-menu .btn-caller');
+    const originalText = btn ? (btn.dataset.origText || btn.innerText) : '';
+    if (btn && !btn.dataset.origText) btn.dataset.origText = originalText;
 
-            if (androidBridge && typeof androidBridge.checkLocalCaller === 'function') {
-                if (btn) {
-                    btn.innerText = role === 'caller' ? 'CHECKING...' : 'CONNECTING...';
-                    btn.disabled = true;
-                }
-                window.pendingRole = role;
-                window.pendingId = callerId;
+    if (androidBridge && typeof androidBridge.checkLocalCaller === 'function') {
+        if (btn) {
+            btn.innerText = 'CHECKING...';
+            btn.disabled = true;
+        }
+        window.pendingRole = role;
+        window.pendingId = callerId;
 
-                window.checkTimeout = setTimeout(() => {
-                    if (btn) {
-                        btn.innerText = btn.dataset.origText || originalText;
-                        btn.disabled = false;
-                    }
-
-                    if (role === 'player') {
-                        showAlert("Presenter not found! Make sure you are on the same WiFi network or enter the correct IP address.");
-                    }
-                }, 10000);
-
-                androidBridge.checkLocalCaller(callerId);
-                return true;
-            }
-
+        window.checkTimeout = setTimeout(() => {
             if (btn) {
                 btn.innerText = btn.dataset.origText || originalText;
                 btn.disabled = false;
             }
-
             window.userRole = role;
             if (typeof userRole !== 'undefined') userRole = role;
             showScreen('screen-game');
+            if (typeof initGame === 'function') initGame();
+        }, 2500);
 
-            if (typeof initGame === 'function') {
-                initGame();
-            }
+        androidBridge.checkLocalCaller(callerId);
+        return true;
+    }
 
-            return false;
-        };
+    window.userRole = role;
+    if (typeof userRole !== 'undefined') userRole = role;
+    showScreen('screen-game');
+    if (typeof initGame === 'function') initGame();
+    return false;
+};
 
-        window.restoreSmorfia = function() {
+               window.restoreSmorfia = function() {
             if (confirm("Restore original smorfia?")) {
                 const androidApi = typeof getAndroidInterface === 'function' ? getAndroidInterface() : null;
                 if (androidApi && typeof androidApi.restoreSmorfiaFromBackup === 'function') {
