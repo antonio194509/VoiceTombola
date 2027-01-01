@@ -1564,7 +1564,6 @@ window.startWifiWait=function(autoEnter){
 };
 document.addEventListener('DOMContentLoaded',()=>{
   window.addWifiBox();
-  window.injectRetentionBanners();
   const btnC=document.querySelector('#screen-caller-menu .btn-caller');
   if(btnC)btnC.onclick=function(e){e.preventDefault();getAndroidInterface()?.claimLocalCaller('WIFI');window.userRole='caller';userRole='caller';showScreen('screen-game');initGame();};
   const btnP=document.querySelector('#screen-player-setup .btn-player');
