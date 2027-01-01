@@ -1552,7 +1552,7 @@ window.startWifiWait=function(autoEnter){
   clearInterval(window.wifiWaitTimer);
   const m=document.getElementById('wifi-wait-msg');
   if(window.callerIp){if(m)m.innerText='✅ Presentatore connesso in Wi-Fi! / Caller connected on Wi-Fi!';if(autoEnter){window.stopWifiWait();window.userRole='player';userRole='player';showScreen('screen-game');initGame();}return;}
-  if(m)m.innerText="⏳ In attesa dello START GAME del Presentatore... / Waiting for Caller...";
+  if(m)m.innerText="⏳ In attesa dello START GAME del Presentatore,collegati al WIFI / Waiting for Caller ,connect to Wi-Fi";
   if(autoEnter){const b=document.querySelector('#screen-player-setup .btn-player');if(b){b.innerText='⏳ ATTESA / WAITING...';b.disabled=true;}}
   window.pendingRole=autoEnter?'player_wait':'wifi_probe';
   getAndroidInterface()?.checkLocalCaller('WIFI');
