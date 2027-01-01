@@ -1530,12 +1530,16 @@ window.playerAutoMarkWifi=false;window.lastWifiMarkedNum=0;window.wifiPollTimer=
 const PLAY_STORE_URL="https://buymeacoffee.com/antonio194509";
 const COFFEE_URL="https://buymeacoffee.com/antonio194509";
 const wifiSvg=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`;
-window.shareTombolaApp=function(){
-  const msg="🎲 Gioca con noi a Smorfia Tombola Vocale in Wi-Fi! / Play Voice Tombola with us on Wi-Fi!\n"+https://antonio194509.github.io/VoiceTombola/;
-  if(navigator.share){navigator.share({title:"Smorfia Tombola Vocale",text:msg,url:https://antonio194509.github.io/VoiceTombola/}).catch(()=>{});}
-  else{window.open("https://whatsapp.com"+encodeURIComponent(msg),"_blank");}
+window.shareTombolaApp = function() {
+  const GAME_URL = "https://antonio194509.github.io/VoiceTombola/";
+  const msg = "🎲 Gioca con noi a Smorfia Tombola Vocale in Wi-Fi! / Play Voice Tombola with us on Wi-Fi!\n" + GAME_URL;
+  if (navigator.share) {
+    navigator.share({ title: "Smorfia Tombola Vocale", text: msg, url: GAME_URL }).catch(() => {});
+  } else {
+    window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
+  }
 };
-window.openCoffeeSupport=function(){
+ window.openCoffeeSupport=function(){
   window.open(COFFEE_URL,"_blank");
 };
 
